@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Villes desservies et délai de livraison — Tawssil Meknès</title>
+<style>
+/* Charte Tawssil : jaune #FCC400 et bleu canard #028B97 (couleurs du logo) */
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#F3F7F8;color:#162024;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+::selection{background:#FFF0B3;color:#162024}
+#tws{--teal:#028B97;--a:#016972;--a-hover:#01535B;--a-bg:#E5F4F5;--yel:#FCC400;--yel-bg:#FFF8DB;--yel-bd:#F2D25E;--ok:#016972;--ok-bg:#E5F4F5;--ko:#B42318;--ko-bg:#FDECEB;--ko-bd:#F5C2BE;--warn:#734E00;--warn-bg:#FFF7DA;--warn-bd:#F2D25E;--ink:#162024;--mut:#4B5B60;--mut-soft:#5A6A70;--line:#DAE5E7;--line-str:#C4D4D7;--soft:#F3F7F8;--card:#fff;--sh-sm:0 1px 2px rgba(15,35,40,.05),0 4px 12px rgba(15,35,40,.04);--sh-md:0 2px 6px rgba(15,35,40,.05),0 14px 32px rgba(15,35,40,.06);--sh-pop:0 14px 34px rgba(15,35,40,.14),0 2px 6px rgba(15,35,40,.06);--r:14px;--r-lg:18px;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic","Noto Sans",Arial,sans-serif;color:var(--ink);max-width:780px;margin:0 auto;padding:28px 18px 44px;line-height:1.5;font-size:16px;font-variant-numeric:tabular-nums;caret-color:var(--teal);accent-color:var(--a)}
+#tws *{box-sizing:border-box}
+#tws [hidden]{display:none!important}
+#tws h1{font-size:1.68rem;line-height:1.18;margin:0 0 6px;letter-spacing:-.02em;font-weight:750;color:var(--a);text-wrap:balance}
+#tws .tws-brand{display:flex;align-items:center;gap:18px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+#tws .tws-brand img{width:82px;height:auto;flex:none;filter:drop-shadow(0 2px 6px rgba(15,35,40,.06))}
+#tws h2{font-size:1.45rem;margin:6px 0 6px;line-height:1.2;letter-spacing:-.015em;font-weight:750}
+#tws .tws-sub{margin:0;color:var(--mut);font-size:.96rem;max-width:62ch}
+#tws .tws-plan-badge{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:3px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:.78rem;font-weight:600;color:var(--mut)}
+#tws .tws-plan-badge:empty{display:none}
+#tws .tws-ar{font-weight:500;color:var(--mut);margin-inline-start:10px;font-size:.88em}
+#tws .tws-mut{color:var(--mut);font-weight:400}
+#tws button{font:inherit;cursor:pointer;transition:background-color 150ms ease,border-color 150ms ease,color 150ms ease,box-shadow 150ms ease,transform 120ms ease}
+#tws button:focus-visible,#tws summary:focus-visible,#tws input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+#tws input{font:inherit;color:inherit;transition:border-color 150ms ease,box-shadow 150ms ease,background-color 150ms ease}
+#tws .tws-ico{width:16px;height:16px;flex:none;display:inline-block;vertical-align:middle}
+/* bandeau ramassage */
+#tws .tws-origin{margin:18px 0 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:14px 16px;box-shadow:var(--sh-sm)}
+#tws .tws-origin-view{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#tws .tws-origin-main{display:flex;align-items:center;gap:11px;flex-wrap:wrap;min-width:0;flex:1}
+#tws .tws-origin-ico{width:34px;height:34px;border-radius:10px;background:var(--a-bg);color:var(--a);display:inline-flex;align-items:center;justify-content:center;flex:none}
+#tws .tws-origin-txt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#tws .tws-lbl{font-size:.73rem;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);font-weight:700}
+#tws .tws-cut-pill{font-size:.82rem;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--ink)}
+#tws .tws-form-title{font-weight:700;margin-bottom:12px;font-size:.98rem}
+#tws .tws-row{display:flex;gap:12px;flex-wrap:wrap}
+#tws .tws-field{display:flex;flex-direction:column;gap:5px;min-width:140px}
+#tws .tws-grow{flex:1 1 240px}
+#tws .tws-field label{font-size:.84rem;color:var(--mut);font-weight:600}
+#tws .tws-field input{height:44px;border:1px solid var(--line-str);border-radius:10px;padding:0 12px;background:#fff;width:100%}
+#tws .tws-field input:hover{border-color:var(--teal)}
+#tws .tws-field input:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 3px rgba(2,139,151,.15)}
+#tws .tws-hint{font-size:.85rem;color:var(--mut);margin:10px 0 0;min-height:1.1em}
+#tws .tws-actions{display:flex;gap:10px;align-items:center;margin-top:12px}
+#tws .tws-btn{background:var(--a);color:#fff;border:0;border-radius:10px;height:42px;padding:0 18px;font-weight:600}
+#tws .tws-btn:hover:not(:disabled){background:var(--a-hover)}
+#tws .tws-btn:active:not(:disabled){transform:translateY(1px)}
+#tws .tws-btn:disabled{opacity:.45;cursor:not-allowed}
+#tws .tws-btn-sec{background:var(--soft);color:var(--a);border:1px solid var(--line);border-radius:9px;height:36px;padding:0 13px;font-size:.86rem;font-weight:600}
+#tws .tws-btn-sec:hover{background:var(--a-bg);border-color:color-mix(in srgb,var(--teal) 40%,transparent)}
+#tws .tws-btn-sec:active{transform:translateY(1px)}
+#tws .tws-link{background:none;border:0;color:var(--a);font-weight:600;padding:6px 4px;text-decoration:underline;text-underline-offset:3px;border-radius:6px}
+#tws .tws-link:hover{color:var(--a-hover)}
+/* recherche */
+#tws .tws-search-box{margin-top:4px}
+#tws .tws-q-lbl{display:block;font-weight:700;font-size:.96rem;margin-bottom:7px;color:var(--ink)}
+#tws .tws-combo{position:relative}
+#tws #tws-q{width:100%;height:56px;border:2px solid var(--teal);border-radius:var(--r);padding:0 16px 0 46px;font-size:1.06rem;box-shadow:var(--sh-sm);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%234B5B60' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 16px center}
+#tws #tws-q:hover{border-color:var(--a)}
+#tws #tws-q:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 4px rgba(2,139,151,.16),var(--sh-md)}
+#tws #tws-q::placeholder{color:var(--mut-soft);opacity:1}
+#tws .tws-list{position:absolute;z-index:50;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--sh-pop);max-height:360px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line-str) transparent}
+#tws .tws-list li{display:flex;align-items:center;gap:11px;padding:10px 11px;border-radius:9px;cursor:pointer;transition:background-color 120ms ease}
+#tws .tws-list li[aria-selected="true"],#tws .tws-list li:hover{background:var(--a-bg)}
+#tws .tws-list li.tws-empty{cursor:default;color:var(--mut);font-size:.92rem}
+#tws .tws-list li.tws-empty:hover{background:none}
+#tws .tws-pin{width:10px;height:10px;border-radius:50%;flex:none;background:var(--ok);box-shadow:0 0 0 3px var(--ok-bg)}
+#tws .tws-pin.ko{background:var(--ko);box-shadow:0 0 0 3px var(--ko-bg)}
+#tws .tws-li-main{flex:1;min-width:0}
+#tws .tws-li-name{font-weight:650}
+#tws .tws-li-meta{font-size:.82rem;color:var(--mut)}
+#tws .tws-li-tag{font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--ok-bg);color:var(--ok);white-space:nowrap}
+#tws .tws-li-tag.ko{background:var(--ko-bg);color:var(--ko)}
+/* résultat */
+#tws #tws-result{margin-top:18px}
+@keyframes twsFadeUp{from{opacity:.01;transform:translateY(5px)}to{opacity:1;transform:none}}
+#tws .tws-card{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--card);padding:22px;box-shadow:var(--sh-md);animation:twsFadeUp 180ms cubic-bezier(.16,1,.3,1)}
+#tws .tws-verdict{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.84rem;padding:4px 11px;border-radius:99px}
+#tws .tws-verdict.ok{background:var(--ok-bg);color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 22%,transparent)}
+#tws .tws-verdict.ko{background:var(--ko-bg);color:var(--ko);border:1px solid var(--ko-bd)}
+#tws .tws-meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+#tws .tws-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:8px;background:var(--soft);border:1px solid var(--line);font-size:.84rem;color:var(--mut);font-weight:500}
+#tws .tws-pill strong{color:var(--ink);font-weight:650}
+#tws .tws-days{display:flex;gap:6px;flex-wrap:wrap}
+#tws .tws-days span{min-width:46px;text-align:center;padding:6px 9px;border-radius:9px;font-size:.82rem;font-weight:600;background:var(--soft);color:var(--mut-soft);border:1px solid var(--line)}
+#tws .tws-days span.on{background:var(--ok-bg);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 32%,transparent);font-weight:700}
+#tws .tws-days-sm{display:inline-flex;gap:3px;vertical-align:middle}
+#tws .tws-days-sm span{min-width:0;padding:2px 6px;font-size:.7rem;border-radius:6px}
+#tws .tws-sec-t{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);font-weight:700;margin:16px 0 8px}
+#tws .tws-note{margin-top:12px;font-size:.89rem;padding:10px 13px;border-radius:11px;background:var(--warn-bg);border:1px solid var(--warn-bd);color:var(--warn);display:flex;align-items:flex-start;gap:9px;line-height:1.45}
+#tws .tws-note .tws-ico{margin-top:2px}
+#tws .tws-est{margin-top:20px;border-top:1px solid var(--line);padding-top:18px}
+#tws .tws-created{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.89rem;color:var(--mut)}
+#tws .tws-created label{font-weight:600}
+#tws .tws-created input{height:38px;border:1px solid var(--line-str);border-radius:9px;padding:0 10px;background:#fff;color:var(--ink)}
+#tws .tws-created input:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 3px rgba(2,139,151,.15)}
+#tws .tws-big{margin:16px 0 6px;padding:16px 18px;border-radius:14px;background:linear-gradient(135deg,#FFF9DF 0%,#FFF2BE 100%);border:1px solid var(--yel-bd);display:flex;align-items:flex-start;gap:14px}
+#tws .tws-big-ico{width:38px;height:38px;border-radius:10px;background:#FCE06E;color:#5D4000;display:inline-flex;align-items:center;justify-content:center;flex:none;margin-top:2px}
+#tws .tws-big-body{flex:1;min-width:0}
+#tws .tws-big small{display:block;color:var(--warn);font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+#tws .tws-big strong{display:block;font-size:1.4rem;line-height:1.22;color:var(--a);margin-top:3px;font-weight:750;letter-spacing:-.01em}
+#tws .tws-big em{display:inline-block;margin-top:6px;font-style:normal;color:var(--warn);background:rgba(255,255,255,.72);border:1px solid rgba(242,210,94,.7);border-radius:99px;padding:2px 10px;font-size:.82rem;font-weight:650}
+#tws .tws-steps{list-style:none;margin:16px 0 0;padding:0;position:relative}
+#tws .tws-steps li{position:relative;padding:0 0 15px 30px}
+#tws .tws-steps li:last-child{padding-bottom:2px}
+#tws .tws-steps li::before{content:"";position:absolute;left:5px;top:5px;width:12px;height:12px;border-radius:50%;background:#fff;border:2.5px solid var(--teal)}
+#tws .tws-steps li::after{content:"";position:absolute;left:10px;top:19px;bottom:-3px;width:2px;background:var(--line)}
+#tws .tws-steps li:last-child::after{display:none}
+#tws .tws-steps li:last-child::before{background:var(--yel);border-color:var(--a);width:14px;height:14px;left:4px;top:4px;box-shadow:0 0 0 3px var(--yel-bg)}
+#tws .tws-steps b{display:block;font-size:.94rem;color:var(--ink)}
+#tws .tws-steps span{display:block;margin-top:1px;font-size:.85rem;color:var(--mut)}
+#tws .tws-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#tws .tws-chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 13px;font-size:.86rem;color:var(--ink);font-weight:500}
+#tws .tws-chip:hover{border-color:var(--teal);color:var(--a);background:var(--a-bg)}
+#tws .tws-chip:active{transform:translateY(1px)}
+#tws .tws-chip-vp{background:var(--a-bg);border-color:color-mix(in srgb,var(--teal) 32%,transparent);color:var(--a);font-weight:650}
+#tws .tws-cta{margin-top:16px;padding:13px 15px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:.92rem;color:var(--ink)}
+/* liste complète */
+#tws .tws-all{margin-top:24px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:14px 18px;box-shadow:var(--sh-sm)}
+#tws .tws-all summary{cursor:pointer;font-weight:700;color:var(--a);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 0;user-select:none}
+#tws .tws-all summary::-webkit-details-marker{display:none}
+#tws .tws-sum-l{display:inline-flex;align-items:center;gap:8px}
+#tws .tws-sum-count{font-size:.78rem;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--a-bg);color:var(--a)}
+#tws .tws-chev{width:18px;height:18px;color:var(--mut);transition:transform 180ms ease;flex:none}
+#tws .tws-all[open] .tws-chev{transform:rotate(180deg)}
+#tws .tws-all input{margin:14px 0 10px;height:42px;width:100%;border:1px solid var(--line-str);border-radius:10px;padding:0 12px 0 38px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%234B5B60' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 12px center}
+#tws .tws-all input:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 3px rgba(2,139,151,.15)}
+#tws .tws-hub{padding:12px 0;border-top:1px solid var(--soft)}
+#tws .tws-hub:first-child{border-top:0;padding-top:4px}
+#tws .tws-hub h3{font-size:.94rem;margin:0 0 8px;display:flex;align-items:center;gap:7px;font-weight:700}
+#tws .tws-hub .tws-chips{margin-top:0;gap:6px}
+#tws .tws-hub .tws-chip{padding:5px 11px;font-size:.82rem}
+#tws .tws-foot{margin-top:20px;font-size:.82rem;color:var(--mut);line-height:1.5;padding:0 2px}
+@media (prefers-reduced-motion:reduce){#tws .tws-card{animation:none}#tws button,#tws input,#tws .tws-chev,#tws .tws-list li{transition:none}}
+@media (max-width:560px){
+  #tws{padding:18px 14px 34px}
+  #tws h1{font-size:1.34rem}
+  #tws .tws-brand{flex-direction:column;align-items:flex-start;gap:12px;padding-bottom:16px}
+  #tws .tws-brand img{width:70px}
+  #tws .tws-card{padding:18px 15px}
+  #tws .tws-big{padding:14px;gap:11px}
+  #tws .tws-big strong{font-size:1.18rem}
+  #tws .tws-days{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+  #tws .tws-days span{min-width:0;padding:6px 2px;font-size:.78rem}
+  #tws .tws-days-sm{display:inline-flex}
+  #tws .tws-created input{width:100%}
+}
+</style>
+</head>
+<body>
+<div id="tws">
+  <header class="tws-brand">
+    <img src="data:image/png;base64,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" alt="Tawssil توصيل">
+    <div>
+      <h1>Tawssil livre-t-il votre destination&nbsp;?</h1>
+      <p class="tws-sub">Tapez le nom d'une ville (en français ou en arabe) pour savoir si elle est desservie et à quelle date votre colis devrait arriver.</p>
+      <span id="tws-plan-date" class="tws-plan-badge"></span>
+    </div>
+  </header>
+
+  <section class="tws-origin" aria-label="Ville de ramassage">
+    <div class="tws-origin-view" id="tws-origin-view" hidden>
+      <div class="tws-origin-main">
+        <span class="tws-origin-ico" aria-hidden="true"><svg class="tws-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+        <div class="tws-origin-txt">
+          <span class="tws-lbl">Ramassage</span>
+          <strong id="tws-o-name"></strong>
+          <span class="tws-cut-pill">cut-off <strong id="tws-o-cut"></strong></span>
+          <span id="tws-o-days" class="tws-days tws-days-sm"></span>
+        </div>
+      </div>
+      <button type="button" class="tws-btn-sec" id="tws-o-edit">Modifier</button>
+    </div>
+    <form id="tws-origin-form" autocomplete="off" hidden>
+      <div class="tws-form-title">Votre ville de ramassage <span class="tws-mut">— mémorisée sur cet appareil</span></div>
+      <div class="tws-row">
+        <div class="tws-field tws-grow">
+          <label for="tws-o-input">Ville</label>
+          <div class="tws-combo">
+            <input id="tws-o-input" type="text" placeholder="Ex. Meknès" role="combobox" aria-expanded="false" aria-controls="tws-o-list" aria-autocomplete="list">
+            <ul id="tws-o-list" class="tws-list" role="listbox" hidden></ul>
+          </div>
+        </div>
+        <div class="tws-field">
+          <label for="tws-o-cutoff">Heure de cut-off</label>
+          <input id="tws-o-cutoff" type="time" step="900" required>
+        </div>
+      </div>
+      <p class="tws-hint" id="tws-o-hint">Colis créés avant cette heure : ramassés le jour même (si c'est un jour de passage).</p>
+      <div class="tws-actions">
+        <button type="submit" class="tws-btn" id="tws-o-save" disabled>Enregistrer</button>
+        <button type="button" class="tws-link" id="tws-o-cancel" hidden>Annuler</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="tws-search-box">
+    <label for="tws-q" class="tws-q-lbl">Ville de destination</label>
+    <div class="tws-combo">
+      <input id="tws-q" type="search" placeholder="Ex. Chefchaouen, Taounate, تاونات…" role="combobox" aria-expanded="false" aria-controls="tws-q-list" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+      <ul id="tws-q-list" class="tws-list" role="listbox" hidden></ul>
+    </div>
+  </section>
+
+  <section id="tws-result" aria-live="polite"></section>
+
+  <details class="tws-all" id="tws-all">
+    <summary><span class="tws-sum-l">Voir toutes les villes desservies <span class="tws-sum-count" id="tws-count"></span></span><svg class="tws-chev" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <input id="tws-filter" type="search" placeholder="Filtrer la liste…" autocomplete="off">
+    <div id="tws-all-list"></div>
+  </details>
+
+  <p class="tws-foot">Estimation indicative calculée à partir du plan de livraison Tawssil, des jours de passage, de l'heure de cut-off et des jours fériés au Maroc (dates des fêtes religieuses prévisionnelles). Hors aléas : adresse incomplète, destinataire injoignable, intempéries.</p>
+</div>
+
+<script>
+(function () {
+"use strict";
+
+/* ====================================================================
+   1. DONNÉES DU PLAN — régénérées par build_plan.py (ne pas éditer à la main)
+   ==================================================================== */
+/*PLAN_DATA_START*/
+const PLAN = {"applicable":"2026-12-01","title":"DELIVERY SLA TAWSSIL – Plan applicable au 01/12/2026","villes":[{"n":"ERRACHIDIA","h":"Errachidia","t":"VP","c":"12:00","s":"J+2","d":"111111"},{"n":"AOUFOUS","h":"Errachidia","t":"VR","c":null,"s":"J+2 à J+4","d":"001011"},{"n":"ERFOUD","h":"Errachidia","t":"VR","c":null,"s":"J+2 à J+4","d":"001011"},{"n":"RISSANI","h":"Errachidia","t":"VR","c":null,"s":"J+2 à J+4","d":"000001"},{"n":"MERZOGA","h":"Errachidia","t":"VR","c":null,"s":"J+2 à J+4","d":"000001"},{"n":"GOULMIMA","h":"Errachidia","t":"VR","c":null,"s":"J+2 à J+4","d":"010100"},{"n":"TINEJDAD","h":"Errachidia","t":"VR","c":null,"s":"J+2 à J+4","d":"010100"},{"n":"TINGHIR","h":"Errachidia","t":"VR","c":null,"s":"J+2 à J+4","d":"010100"},{"n":"RICHE","h":"Errachidia","t":"VR","c":null,"s":"J+2 à J+4","d":"100000"},{"n":"MARRAKECH","h":"Marrakech","t":"VP","c":"15:00","s":"J+1","d":"111111"},{"n":"BENGUERIR","h":"Marrakech","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"SIDI BOUATMAN","h":"Marrakech","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"OUHAT SIDI BRAHIM","h":"Marrakech","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"BELAAGUID","h":"Marrakech","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"TAMLALT","h":"Marrakech","t":"VR","c":null,"s":"J+2 à J+3","d":"101010"},{"n":"LOUIDAN","h":"Marrakech","t":"VR","c":null,"s":"J+2 à J+3","d":"101010"},{"n":"OULAD HASSOUN","h":"Marrakech","t":"VR","c":null,"s":"J+2 à J+3","d":"101010"},{"n":"HAD RAS EL AIN","h":"Marrakech","t":"VR","c":null,"s":"J+2 à J+3","d":"101010"},{"n":"TAHNAOUT","h":"Marrakech","t":"VR","c":null,"s":"J+2 à J+3","d":"010101"},{"n":"OURIKA / RTE OURIKA","h":"Marrakech","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"AIT OURIR","h":"Marrakech","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"CHWITAR","h":"Marrakech","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"LOUDAYA","h":"Marrakech","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"MEJJAT","h":"Marrakech","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"MZOUDA","h":"Marrakech","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"MZOUDIA","h":"Marrakech","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"CHICHAOUA","h":"Marrakech","t":"VR","c":null,"s":"J+2 à J+3","d":"110110"},{"n":"FROUGA","h":"Marrakech","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"IMINTANOUT","h":"Marrakech","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"TAMSLOUHT","h":"Marrakech","t":"VR","c":null,"s":"J+2 à J+3","d":"100100"},{"n":"NAKHIL","h":"Marrakech","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"TAMNSOURT","h":"Marrakech","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"OUARZAZATE","h":"Ouarzazate","t":"VP","c":"12:00","s":"J+1","d":"111111"},{"n":"TARMIGT","h":"Ouarzazate","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"IDELSANE","h":"Ouarzazate","t":"VR","c":null,"s":"J+2 à J+4","d":"010010"},{"n":"SKOURA","h":"Ouarzazate","t":"VR","c":null,"s":"J+2 à J+4","d":"010010"},{"n":"AIT SEDRATE","h":"Ouarzazate","t":"VR","c":null,"s":"J+2 à J+4","d":"010010"},{"n":"KELAAT MGOUNA","h":"Ouarzazate","t":"VR","c":null,"s":"J+2 à J+4","d":"010010"},{"n":"SOUK KHEMIS DADES","h":"Ouarzazate","t":"VR","c":null,"s":"J+2 à J+4","d":"010000"},{"n":"BOUMALNE DADES","h":"Ouarzazate","t":"VR","c":null,"s":"J+2 à J+4","d":"010000"},{"n":"AGDEZ","h":"Ouarzazate","t":"VR","c":null,"s":"J+2 à J+4","d":"100100"},{"n":"TANSIKHT","h":"Ouarzazate","t":"VR","c":null,"s":"J+2 à J+4","d":"100100"},{"n":"TINZOULINE","h":"Ouarzazate","t":"VR","c":null,"s":"J+2 à J+4","d":"100100"},{"n":"ZAGORA","h":"Ouarzazate","t":"VR","c":null,"s":"J+2 à J+4","d":"100100"},{"n":"TIMDELINE","h":"Ouarzazate","t":"VR","c":null,"s":"J+6","d":"000001"},{"n":"IGHREM NOUGDAL","h":"Ouarzazate","t":"VR","c":null,"s":"J+6","d":"000001"},{"n":"AGOUIM","h":"Ouarzazate","t":"VR","c":null,"s":"J+6","d":"000001"},{"n":"AMERZGANE","h":"Ouarzazate","t":"VR","c":null,"s":"J+6","d":"000001"},{"n":"ELJADIDA","h":"El Jadida","t":"VP","c":"16:00","s":"J+1","d":"111111"},{"n":"MOULAY ABDELAH AMGHAR","h":"El Jadida","t":"VR","c":null,"s":"J+4","d":"010100"},{"n":"SIDI BOUZID","h":"El Jadida","t":"VR","c":null,"s":"J+4","d":"010100"},{"n":"JORF SFAR","h":"El Jadida","t":"VR","c":null,"s":"J+4","d":"001001"},{"n":"SIDI ABED","h":"El Jadida","t":"VR","c":null,"s":"J+4","d":"001001"},{"n":"HAD OLD FRAJ","h":"El Jadida","t":"VR","c":null,"s":"J+4","d":"100100"},{"n":"OLD GHANAM","h":"El Jadida","t":"VR","c":null,"s":"J+4","d":"001001"},{"n":"CHTOUKA","h":"El Jadida","t":"VR","c":null,"s":"J+15","d":"000100","q":1},{"n":"AZEMOUR","h":"El Jadida","t":"VR","c":null,"s":"J+2","d":"101010"},{"n":"SIDI BANOUR","h":"El Jadida","t":"VR","c":null,"s":"J+3","d":"010101"},{"n":"ZAOUIAT SIDI SMAIL","h":"El Jadida","t":"VR","c":null,"s":"J+3","d":"010100"},{"n":"OUALIDIA","h":"El Jadida","t":"VR","c":null,"s":"J+3","d":"010100"},{"n":"ZEMAMRA","h":"El Jadida","t":"VR","c":null,"s":"J+3","d":"010100"},{"n":"TEMARA","h":"Temara","t":"VP","c":"15:00","s":"J+1","d":"111111"},{"n":"AIN AATIQ","h":"Temara","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"SEKHIRAT","h":"Temara","t":"VR","c":null,"s":"J+2","d":"101010"},{"n":"TAMESNA","h":"Temara","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"SIDI YAHYA ZAER","h":"Temara","t":"VR","c":null,"s":"J+2","d":"111111"},{"n":"AIN AOUDA","h":"Temara","t":"VR","c":null,"s":"J+2","d":"010101"},{"n":"MERS EL KHEIR","h":"Temara","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"BASSATIN EL MENZEH","h":"Temara","t":"VR","c":null,"s":"J+2","d":"010101"},{"n":"HARHOURA","h":"Temara","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"SABAH","h":"Temara","t":"VR","c":null,"s":"J+3","d":"100010"},{"n":"MASSIRA 1/2","h":"Temara","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"WIFAQ","h":"Temara","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"GUICH OUDAYA","h":"Temara","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"PLAGE SKHIRAT","h":"Temara","t":"VR","c":null,"s":"J+3","d":"100011"},{"n":"SKIKINA","h":"Temara","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"SIDI ABAD","h":"Temara","t":"VR","c":null,"s":"J+2","d":"101010"},{"n":"ROMMANI","h":"Temara","t":"VR","c":null,"s":"J+15","d":"000001","q":1},{"n":"SEBT EL MARCHOUCH","h":"Temara","t":"VR","c":null,"s":"J+15","d":"000001","q":1},{"n":"HAD LABRACHOUA","h":"Temara","t":"VR","c":null,"s":"J+15","d":"000001","q":1},{"n":"GUELMIM","h":"Guelmim","t":"VP","c":"12:00","s":"J+1","d":"111111"},{"n":"BOIZAKARNE","h":"Guelmim","t":"VR","c":null,"s":"J+6","d":"000001"},{"n":"TOUTLINE","h":"Guelmim","t":"VR","c":null,"s":"J+6","d":"010000"},{"n":"TAGANT","h":"Guelmim","t":"VR","c":null,"s":"J+6","d":"000001"},{"n":"IMI NFAST","h":"Guelmim","t":"VR","c":null,"s":"J+6","d":"010000"},{"n":"TANTAN","h":"Tan-Tan","t":"VP","c":"12:00","s":"J+1","d":"111111"},{"n":"KENITRA","h":"Kenitra","t":"VP","c":"15:00","s":"J+1","d":"111111"},{"n":"ALLIANCES","h":"Kenitra","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"SIDI TAIBI","h":"Kenitra","t":"VR","c":null,"s":"J+6","d":"000001"},{"n":"MEHDIA","h":"Kenitra","t":"VR","c":null,"s":"J+6","d":"000001"},{"n":"SIDI ALLAL TAZI","h":"Kenitra","t":"VR","c":null,"s":"J+2","d":"101010"},{"n":"DAR GUEDDARI","h":"Kenitra","t":"VR","c":null,"s":"J+2","d":"101010"},{"n":"SIDI YAHYA","h":"Kenitra","t":"VR","c":null,"s":"J+2","d":"101010"},{"n":"OULED BOURAHMA","h":"Kenitra","t":"VR","c":null,"s":"J+2","d":"101010"},{"n":"NKHAKHSA","h":"Kenitra","t":"VR","c":null,"s":"J+2","d":"101010"},{"n":"SIDI SLIMANE","h":"Meknès","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"SIDI KACEM","h":"Meknès","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"AIN KARMA","h":"Meknès","t":"VR","c":null,"s":"J+1","d":"011011"},{"n":"MOULAY DRISS ZERHOUN","h":"Meknès","t":"VR","c":null,"s":"J+4","d":"100100"},{"n":"ZAOUIA SIDI KACEM","h":"Meknès","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"OUAZZANE","h":"Ouazzane","t":"VP","c":"14:00","s":"J+1","d":"111111"},{"n":"JORF MALHA","h":"Ouazzane","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"SALE","h":"Salé","t":"VP","c":"15:00","s":"J+1","d":"111111"},{"n":"SALA AL JADIDA","h":"Salé","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"BOULKNADEL","h":"Salé","t":"VR","c":null,"s":"J+6","d":"000001"},{"n":"FES","h":"Fès","t":"VP","c":"15:00","s":"J+1","d":"111111"},{"n":"SEFROU","h":"Fès","t":"VR","c":null,"s":"J+2","d":"010101"},{"n":"BHALIL","h":"Fès","t":"VR","c":null,"s":"J+2","d":"010101"},{"n":"AIN TAOUJTAT","h":"Fès","t":"VR","c":null,"s":"J+2","d":"101010"},{"n":"OULED TAIBE","h":"Fès","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"NADOR","h":"Nador","t":"VP","c":"15:00","s":"J+2","d":"111111"},{"n":"SELOUANE","h":"Nador","t":"VR","c":null,"s":"J+2","d":"111111"},{"n":"AL AROUI","h":"Nador","t":"VR","c":null,"s":"J+2","d":"111111"},{"n":"BNI ANSAR","h":"Nador","t":"VR","c":null,"s":"J+2 à J+4","d":"010101"},{"n":"FARKHANA","h":"Nador","t":"VR","c":null,"s":"J+2 à J+4","d":"010101"},{"n":"ZGHANGHAN","h":"Nador","t":"VR","c":null,"s":"J+2 à J+4","d":"010101"},{"n":"DRIOUCH","h":"Nador","t":"VR","c":null,"s":"J+2","d":"111111"},{"n":"MIDAR","h":"Nador","t":"VR","c":null,"s":"J+2","d":"010101"},{"n":"TIZTOUTINE","h":"Nador","t":"VR","c":null,"s":"J+2","d":"111111"},{"n":"HOCEIMA","h":"Al Hoceima","t":"VP","c":"14:00","s":"J+2","d":"111111"},{"n":"AJDIR","h":"Al Hoceima","t":"VR","c":null,"s":"J+2","d":"111111"},{"n":"BOUKIDAN","h":"Al Hoceima","t":"VR","c":null,"s":"J+2","d":"111111"},{"n":"BNI BOUAYACH","h":"Al Hoceima","t":"VR","c":null,"s":"J+2","d":"111111"},{"n":"IMZOUREN","h":"Al Hoceima","t":"VR","c":null,"s":"J+2","d":"111111"},{"n":"TALA YOUSSEF","h":"Al Hoceima","t":"VR","c":null,"s":"J+2 à J+4","d":"100100"},{"n":"IZEMMOUREN","h":"Al Hoceima","t":"VR","c":null,"s":"J+2 à J+4","d":"100100"},{"n":"AIT KAMRA","h":"Al Hoceima","t":"VR","c":null,"s":"J+2 à J+4","d":"100100"},{"n":"ROUADI","h":"Al Hoceima","t":"VR","c":null,"s":"J+6","d":"000100"},{"n":"BNI BOUFRAH","h":"Al Hoceima","t":"VR","c":null,"s":"J+6","d":"000100"},{"n":"TARGUIST","h":"Al Hoceima","t":"VR","c":null,"s":"J+2 à J+4","d":"100100"},{"n":"BNI HADIFA","h":"Al Hoceima","t":"VR","c":null,"s":"J+2 à J+4","d":"100100"},{"n":"BNI ABDELLAH","h":"Al Hoceima","t":"VR","c":null,"s":"J+2 à J+4","d":"100100"},{"n":"TAMSAMAN","h":"Al Hoceima","t":"VR","c":null,"s":"J+6","d":"010000"},{"n":"BOUDINAR","h":"Al Hoceima","t":"VR","c":null,"s":"J+6","d":"010000"},{"n":"OULAD AMGHAR","h":"Al Hoceima","t":"VR","c":null,"s":"J+6","d":"010000"},{"n":"OUJDA","h":"Oujda","t":"VP","c":"15:00","s":"J+1","d":"111111"},{"n":"BNIDRAR","h":"Oujda","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"AHFIR","h":"Oujda","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"AKLIM","h":"Oujda","t":"VR","c":null,"s":"J+2 à J+4","d":"010101"},{"n":"SAIDIA","h":"Oujda","t":"VR","c":null,"s":"J+2 à J+4","d":"010010"},{"n":"BERKANE","h":"Oujda","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"REGAGADA","h":"Oujda","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"TAOURIRT","h":"Oujda","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"LAAYOUNE CHARKIA","h":"Oujda","t":"VR","c":null,"s":"J+6","d":"001001"},{"n":"JRADA","h":"Oujda","t":"VR","c":null,"s":"J+6","d":"001001"},{"n":"NAIIMA","h":"Oujda","t":"VR","c":null,"s":"J+6","d":"001001"},{"n":"DAKHLA","h":"Dakhla","t":"VP","c":"14:00","s":"J+3 à J+5","d":"111111"},{"n":"RABAT","h":"Salé","t":"VP","c":null,"s":"J+1","d":"111111"},{"n":"TAROUDANTE","h":"Taroudant","t":"VP","c":"15:00","s":"J+1","d":"111111"},{"n":"AGAFAY","h":"Taroudant","t":"VR","c":null,"s":"J+2 à J+4","d":"010001"},{"n":"AIN IMDIWR","h":"Taroudant","t":"VR","c":null,"s":"J+2 à J+4","d":"010001"},{"n":"OULAD DAHOU","h":"Taroudant","t":"VR","c":null,"s":"J+2 à J+4","d":"010001"},{"n":"CHRARDA","h":"Taroudant","t":"VR","c":null,"s":"J+2 à J+4","d":"010001"},{"n":"CHLIOUAT","h":"Taroudant","t":"VR","c":null,"s":"J+2 à J+4","d":"010001"},{"n":"AIT IAAZA","h":"Taroudant","t":"VR","c":null,"s":"J+2 à J+4","d":"101010"},{"n":"SEBT EL GUERDANE","h":"Taroudant","t":"VR","c":null,"s":"J+2 à J+4","d":"010101"},{"n":"OULED TEIMA","h":"Taroudant","t":"VR","c":null,"s":"J+2 à J+4","d":"111111"},{"n":"AGADIR","h":"Agadir","t":"VP","c":"12:00","s":"J+1","d":"111111"},{"n":"INEZGANE","h":"Agadir","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"DCHEIRA","h":"Agadir","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"AIT MELLOUL","h":"Agadir","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"ANZA","h":"Agadir","t":"VR","c":null,"s":"J+2 à J+3","d":"101010"},{"n":"TAMRAGHT","h":"Agadir","t":"VR","c":null,"s":"J+2 à J+3","d":"101010"},{"n":"AOURIR","h":"Agadir","t":"VR","c":null,"s":"J+2 à J+3","d":"101010"},{"n":"TAGHAZAOUT","h":"Agadir","t":"VR","c":null,"s":"J+2 à J+3","d":"101010"},{"n":"SIDI BIBI","h":"Agadir","t":"VR","c":null,"s":"J+2 à J+3","d":"111111"},{"n":"AIT AMIRA","h":"Agadir","t":"VR","c":null,"s":"J+2 à J+3","d":"111111"},{"n":"BIOUGRA","h":"Agadir","t":"VR","c":null,"s":"J+2 à J+3","d":"111111"},{"n":"TIN MANSOUR","h":"Agadir","t":"VR","c":null,"s":"J+2 à J+3","d":"101010"},{"n":"BELFAA","h":"Agadir","t":"VR","c":null,"s":"J+2 à J+3","d":"101010"},{"n":"LEQLIAA","h":"Agadir","t":"VR","c":null,"s":"J+2 à J+3","d":"010101"},{"n":"AZROU","h":"Agadir","t":"VR","c":null,"s":"J+2 à J+3","d":"010101"},{"n":"TEMSIA","h":"Agadir","t":"VR","c":null,"s":"J+2 à J+3","d":"010101"},{"n":"DRARGA","h":"Agadir","t":"VR","c":null,"s":"J+2 à J+3","d":"010101"},{"n":"TIZNIT","h":"Tiznit","t":"VP","c":"15:00","s":"J+1","d":"111111"},{"n":"MASSA","h":"Tiznit","t":"VR","c":null,"s":"J+6","d":"000001"},{"n":"AGLOU","h":"Tiznit","t":"VR","c":null,"s":"J+2","d":"101010"},{"n":"JAMAA IDAOUSSEMLAL","h":"Tiznit","t":"VR","c":null,"s":"J+3","d":"001001"},{"n":"TIGHMI","h":"Tiznit","t":"VR","c":null,"s":"J+3","d":"001001"},{"n":"OULED JERRAR","h":"Tiznit","t":"VR","c":null,"s":"J+2","d":"010101"},{"n":"MIRLEFT","h":"Tiznit","t":"VR","c":null,"s":"J+4","d":"100010"},{"n":"SIDI IFNI","h":"Tiznit","t":"VR","c":null,"s":"J+4","d":"100010"},{"n":"LAKHSAS","h":"Tiznit","t":"VR","c":null,"s":"J+5","d":"100001"},{"n":"TAFRAOUTE","h":"Tiznit","t":"VR","c":null,"s":"J+6","d":"001000"},{"n":"SAFI","h":"Safi","t":"VP","c":"15:00","s":"J+1","d":"111111"},{"n":"YOUSOUFIA","h":"Safi","t":"VR","c":null,"s":"J+2 à J+3","d":"100100"},{"n":"ECHEMMAIA","h":"Safi","t":"VR","c":null,"s":"J+2 à J+3","d":"100100"},{"n":"SEBT GZOULA","h":"Safi","t":"VR","c":null,"s":"J+2 à J+3","d":"000010"},{"n":"SOUIRIA","h":"Safi","t":"VR","c":null,"s":"J+15","d":"100000","q":1},{"n":"EL BADOUZA","h":"Safi","t":"VR","c":null,"s":"J+6","d":"001000"},{"n":"BOUGUEDRA","h":"Safi","t":"VR","c":null,"s":"J+2 à J+3","d":"100100"},{"n":"DAR SI ISSA","h":"Safi","t":"VR","c":null,"s":"J+2 à J+3","d":"001000"},{"n":"JAMAA SHAIM","h":"Safi","t":"VR","c":null,"s":"J+2 à J+3","d":"100100"},{"n":"HAD HRARA","h":"Safi","t":"VR","c":null,"s":"J+2 à J+3","d":"001000"},{"n":"ESSAOUIRA","h":"Essaouira","t":"VP","c":"15:00","s":"J+1","d":"111111"},{"n":"OUNAGHA","h":"Essaouira","t":"VR","c":null,"s":"J+3","d":"010010"},{"n":"TLAT EL HENCHANE","h":"Essaouira","t":"VR","c":null,"s":"J+3","d":"010010"},{"n":"BIRKOUATE","h":"Essaouira","t":"VR","c":null,"s":"J+3","d":"010010"},{"n":"COMMUNIE MEJJI","h":"Essaouira","t":"VR","c":null,"s":"J+2","d":"101010"},{"n":"TALMEST","h":"Essaouira","t":"VR","c":null,"s":"J+4","d":"010010"},{"n":"HAD DRAA","h":"Essaouira","t":"VR","c":null,"s":"J+4","d":"010010"},{"n":"TAFETACHTE","h":"Essaouira","t":"VR","c":null,"s":"J+4","d":"010010"},{"n":"SIDI EL MOKHTAR","h":"Essaouira","t":"VR","c":null,"s":"J+4","d":"100100"},{"n":"EL GHAZOUA","h":"Essaouira","t":"VR","c":null,"s":"J+6","d":"001001"},{"n":"SMIMOU","h":"Essaouira","t":"VR","c":null,"s":"J+6","d":"000001"},{"n":"TMANAR","h":"Essaouira","t":"VR","c":null,"s":"J+6","d":"000001"},{"n":"MEKNES","h":"Meknès","t":"VP","c":"15:00","s":"J+1","d":"111111"},{"n":"OUISLANE","h":"Meknès","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"EL HAJEB","h":"Meknès","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"AZROU","h":"Meknès","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"IFRANE","h":"Meknès","t":"VR","c":null,"s":"J+1","d":"110101"},{"n":"BOUFEKRAN","h":"Meknès","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"RASS JERRY","h":"Meknès","t":"VR","c":null,"s":"J+6","d":"000100"},{"n":"SEBT HAJHOUJ","h":"Meknès","t":"VR","c":null,"s":"J+6","d":"000100"},{"n":"AGOURAY","h":"Meknès","t":"VR","c":null,"s":"J+6","d":"000100"},{"n":"EL HAJ KADOUR","h":"Meknès","t":"VR","c":null,"s":"J+6","d":"000100"},{"n":"BOUDERBALA","h":"Meknès","t":"VR","c":null,"s":"J+6","d":"000100"},{"n":"SBAA AYOUN","h":"Meknès","t":"VR","c":null,"s":"J+3 à J+4","d":"010001"},{"n":"OUED JDIDA","h":"Meknès","t":"VR","c":null,"s":"J+3 à J+4","d":"010001"},{"n":"DKHISSA","h":"Meknès","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"SIDI AADI","h":"Meknès","t":"VR","c":null,"s":"J+6","d":"000010"},{"n":"AIN LOUHE","h":"Meknès","t":"VR","c":null,"s":"J+6","d":"000010"},{"n":"AMGHASSE","h":"Meknès","t":"VR","c":null,"s":"J+6","d":"000010"},{"n":"TIGHZA","h":"Meknès","t":"VR","c":null,"s":"J+6","d":"000010"},{"n":"MRIRT","h":"Meknès","t":"VR","c":null,"s":"J+6","d":"000010"},{"n":"TANGER","h":"Tanger","t":"VP","c":"13:00","s":"J+1","d":"111111"},{"n":"VILLE IBN BATOUTA","h":"Tanger","t":"VR","c":null,"s":"J+2","d":"111111"},{"n":"GZENAYA","h":"Tanger","t":"VR","c":null,"s":"J+2","d":"111111"},{"n":"BADRIOUIN","h":"Tanger","t":"VR","c":null,"s":"J+2","d":"111111"},{"n":"ASSILAH","h":"Tanger","t":"VR","c":null,"s":"J+2","d":"110110"},{"n":"SOUQ KHMISS SAHEL","h":"Tanger","t":"VR","c":null,"s":"J+2","d":"111111"},{"n":"LARACHE","h":"Tanger","t":"VR","c":null,"s":"J+2","d":"111111"},{"n":"EL AOUAMRA","h":"Tanger","t":"VR","c":null,"s":"J+2","d":"101101"},{"n":"KSAR EL KBIR","h":"Tanger","t":"VR","c":null,"s":"J+2","d":"101101"},{"n":"KSAR EL SGHIR","h":"Tanger","t":"VR","c":null,"s":"J+6","d":"000001"},{"n":"FERSSIOUA","h":"Tanger","t":"VR","c":null,"s":"J+6","d":"000001"},{"n":"OUEDALLYEN","h":"Tanger","t":"VR","c":null,"s":"J+6","d":"000001"},{"n":"SIDI QANQOUCH","h":"Tanger","t":"VR","c":null,"s":"J+6","d":"000001"},{"n":"TETOUAN","h":"Tétouan","t":"VP","c":"13:00","s":"J+1","d":"111111"},{"n":"MARTIL","h":"Tétouan","t":"VR","c":null,"s":"J+2","d":"111111"},{"n":"FNIDEQ","h":"Tétouan","t":"VR","c":null,"s":"J+2","d":"111111"},{"n":"MEDIQ","h":"Tétouan","t":"VR","c":null,"s":"J+2","d":"111111"},{"n":"MARINA SMIR","h":"Tétouan","t":"VR","c":null,"s":"J+2","d":"111111"},{"n":"KABILA","h":"Tétouan","t":"VR","c":null,"s":"J+2","d":"111111"},{"n":"CAPO NEGRO","h":"Tétouan","t":"VR","c":null,"s":"J+2","d":"111111"},{"n":"AZLA","h":"Tétouan","t":"VR","c":null,"s":"J+6","d":"000001"},{"n":"AMSA","h":"Tétouan","t":"VR","c":null,"s":"J+6","d":"000001"},{"n":"OUED LAOU","h":"Tétouan","t":"VR","c":null,"s":"J+6","d":"000001"},{"n":"BAB TAZZA","h":"Tétouan","t":"VR","c":null,"s":"J+6","d":"001000"},{"n":"CHEFCHAOUEN","h":"Tétouan","t":"VR","c":null,"s":"J+3","d":"001001"},{"n":"BNI HASSAN","h":"Tétouan","t":"VR","c":null,"s":"J+3","d":"001001"},{"n":"BENKARICHE","h":"Tétouan","t":"VR","c":null,"s":"J+3","d":"001001"},{"n":"BAB BERED","h":"Tétouan","t":"VR","c":null,"s":"J+6","d":"001000"},{"n":"BENI MELLAL","h":"Béni Mellal","t":"VP","c":"15:00","s":"J+1","d":"111111"},{"n":"KALAAT SRAGHNA","h":"Béni Mellal","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"ATAOUIA","h":"Béni Mellal","t":"VR","c":null,"s":"J+2","d":"010101"},{"n":"OULED ZMAM","h":"Béni Mellal","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"SIDI JABER","h":"Béni Mellal","t":"VR","c":null,"s":"J+1","d":"111011"},{"n":"OULED ALI","h":"Béni Mellal","t":"VR","c":null,"s":"J+6","d":"000100"},{"n":"MGHILA","h":"Béni Mellal","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"HAD LBRADIA","h":"Béni Mellal","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"FKIH BEN SALAH","h":"Béni Mellal","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"OULED MBAREK","h":"Béni Mellal","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"OULED MOUSSA","h":"Béni Mellal","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"AFOURAR","h":"Béni Mellal","t":"VR","c":null,"s":"J+1","d":"011101"},{"n":"DAOUAR SAHRIJ","h":"Béni Mellal","t":"VR","c":null,"s":"J+2 à J+3","d":"010101"},{"n":"SOUK SEBT OULAD NEMA","h":"Béni Mellal","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"OUARGUI","h":"Béni Mellal","t":"VR","c":null,"s":"J+2 à J+3","d":"010101"},{"n":"OULED AYAD","h":"Béni Mellal","t":"VR","c":null,"s":"J+2 à J+3","d":"101010"},{"n":"OULED LAABID","h":"Béni Mellal","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"IMLIL (DEMNATE)","h":"Béni Mellal","t":"VR","c":null,"s":"J+2 à J+3","d":"010101"},{"n":"OULED KLIBE","h":"Béni Mellal","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"BOUKAROUANE","h":"Béni Mellal","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"FOUM JAMAA","h":"Béni Mellal","t":"VR","c":null,"s":"J+2","d":"101010"},{"n":"DEMNAT","h":"Béni Mellal","t":"VR","c":null,"s":"J+2","d":"010101"},{"n":"TASSAOUT","h":"Béni Mellal","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"DAR CHAMS","h":"Béni Mellal","t":"VR","c":null,"s":"J+1","d":"111110"},{"n":"ADOUZ","h":"Béni Mellal","t":"VR","c":null,"s":"J+4","d":"001001"},{"n":"FOUM ANSER","h":"Béni Mellal","t":"VR","c":null,"s":"J+4","d":"001001"},{"n":"AZILAL","h":"Béni Mellal","t":"VR","c":null,"s":"J+2 à J+3","d":"111010"},{"n":"TANANT","h":"Béni Mellal","t":"VR","c":null,"s":"J+2 à J+3","d":"111010"},{"n":"FOUMOUDI","h":"Béni Mellal","t":"VR","c":null,"s":"J+2 à J+3","d":"101010"},{"n":"TIMOULILT","h":"Béni Mellal","t":"VR","c":null,"s":"J+4","d":"100010"},{"n":"OUAOUIZEGHT","h":"Béni Mellal","t":"VR","c":null,"s":"J+4","d":"100010"},{"n":"OULAD MRAH","h":"Béni Mellal","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"BIN LWIDAN","h":"Béni Mellal","t":"VR","c":null,"s":"J+2 à J+3","d":"100010"},{"n":"OULAD ZIDOUH","h":"Béni Mellal","t":"VR","c":null,"s":"J+2 à J+3","d":"101010"},{"n":"OULAD YAICHE","h":"Béni Mellal","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"LAKRAZA","h":"Béni Mellal","t":"VR","c":null,"s":"J+6","d":"000001"},{"n":"OULED YOUSSEF","h":"Béni Mellal","t":"VR","c":null,"s":"J+6","d":"000100"},{"n":"OLD SAID LOUED","h":"Béni Mellal","t":"VR","c":null,"s":"J+6","d":"000100"},{"n":"AIT ATTAB","h":"Béni Mellal","t":"VR","c":null,"s":"J+15","d":"001000","q":1},{"n":"BNI AAYAT","h":"Béni Mellal","t":"VR","c":null,"s":"J+4","d":"001001"},{"n":"BZOU","h":"Béni Mellal","t":"VR","c":null,"s":"J+6","d":"000100"},{"n":"BAZAZA","h":"Béni Mellal","t":"VR","c":null,"s":"J+6","d":"000100"},{"n":"DOUAR LAKRAKEB","h":"Béni Mellal","t":"VR","c":null,"s":"J+6","d":"000100"},{"n":"TANOUGHA","h":"Béni Mellal","t":"VR","c":null,"s":"J+4","d":"001001"},{"n":"IGHRAM LAALAM","h":"Béni Mellal","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"KASBAT TADLA","h":"Béni Mellal","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"ZAOUIAT CHEIKH","h":"Béni Mellal","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"AIT MAJDAN","h":"Béni Mellal","t":"VR","c":null,"s":"J+1","d":"010101"},{"n":"LAKSIBA","h":"Béni Mellal","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"AIT ISHAK","h":"Béni Mellal","t":"VR","c":null,"s":"J+3","d":"010010"},{"n":"FARYATA","h":"Béni Mellal","t":"VR","c":null,"s":"J+6","d":"001001"},{"n":"OUAOUMANA","h":"Béni Mellal","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"TIGHASALIN","h":"Béni Mellal","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"TAGZIRT","h":"Béni Mellal","t":"VR","c":null,"s":"J+3","d":"001001"},{"n":"KHENIFRA","h":"Béni Mellal","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"KHOURIBGA","h":"Khouribga","t":"VP","c":"15:00","s":"J+1","d":"111111"},{"n":"OUED ZEM","h":"Khouribga","t":"VR","c":null,"s":"J+3","d":"101101"},{"n":"BEJAAD","h":"Khouribga","t":"VR","c":null,"s":"J+3","d":"101101"},{"n":"TACHRAFAT","h":"Khouribga","t":"VR","c":null,"s":"J+3","d":"101101"},{"n":"BIR MEZOUI","h":"Khouribga","t":"VR","c":null,"s":"J+3","d":"101101"},{"n":"EL GOUFAF","h":"Khouribga","t":"VR","c":null,"s":"J+6","d":"001000"},{"n":"BOUJNIBA","h":"Khouribga","t":"VR","c":null,"s":"J+3","d":"100100"},{"n":"BOULANOUAR","h":"Khouribga","t":"VR","c":null,"s":"J+3","d":"100100"},{"n":"HATTANE","h":"Khouribga","t":"VR","c":null,"s":"J+3","d":"100100"},{"n":"EL GARA","h":"Khouribga","t":"VR","c":null,"s":"J+3","d":"010010"},{"n":"NKHAILA","h":"Khouribga","t":"VR","c":null,"s":"J+3","d":"010010"},{"n":"TLAT LOULED","h":"Khouribga","t":"VR","c":null,"s":"J+3","d":"010010"},{"n":"SIDI DAHBI","h":"Khouribga","t":"VR","c":null,"s":"J+3","d":"010010"},{"n":"BEN HMED","h":"Khouribga","t":"VR","c":null,"s":"J+3","d":"010010"},{"n":"SIDI ABDELKRIM","h":"Khouribga","t":"VR","c":null,"s":"J+3","d":"010010"},{"n":"SIDI HAJJAJ","h":"Khouribga","t":"VR","c":null,"s":"J+3","d":"010010"},{"n":"LAAYOUNE PORT","h":"Laâyoune","t":"VR","c":null,"s":"J+2","d":"110101"},{"n":"FOUM EL OUAD","h":"Laâyoune","t":"VR","c":null,"s":"J+2","d":"110101"},{"n":"LAAYOUNE","h":"Laâyoune","t":"VP","c":"15:00","s":"J+2","d":"111111"},{"n":"SETTAT","h":"Settat","t":"VP","c":"15:00","s":"J+1","d":"111111"},{"n":"GUISSER","h":"Settat","t":"VR","c":null,"s":"J+1","d":"100000"},{"n":"BNI KHLOUG","h":"Settat","t":"VR","c":null,"s":"J+6","d":"100000"},{"n":"OULED SGHIER","h":"Settat","t":"VR","c":null,"s":"J+6","d":"100000"},{"n":"KASBA","h":"Settat","t":"VR","c":null,"s":"J+6","d":"000001"},{"n":"EL BROUJ","h":"Settat","t":"VR","c":null,"s":"J+6","d":"100000"},{"n":"BERRECHID","h":"Settat","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"DEROUA","h":"Settat","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"NOUACEUR","h":"Settat","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"BIR JDID","h":"Settat","t":"VR","c":null,"s":"J+2","d":"101010"},{"n":"HAD SOUALEM","h":"Settat","t":"VR","c":null,"s":"J+2","d":"101010"},{"n":"MOHAMMEDIA","h":"Casablanca","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"AIN HAROUDA","h":"Casablanca","t":"VR","c":null,"s":"J+2","d":"101010"},{"n":"CHALALAT","h":"Casablanca","t":"VR","c":null,"s":"J+2","d":"101010"},{"n":"BNI KHLAF","h":"Casablanca","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"FEDALA","h":"Casablanca","t":"VR","c":null,"s":"J+6","d":"000001"},{"n":"BOUZNIKA","h":"Casablanca","t":"VR","c":null,"s":"J+2","d":"010101"},{"n":"BEN SLIMAN","h":"Casablanca","t":"VR","c":null,"s":"J+2","d":"101010"},{"n":"MANSOURIA","h":"Casablanca","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"CASABLANCA","h":"Casablanca","t":"VP","c":"17:00","s":"J+1","d":"111111"},{"n":"BOUSKOURA","h":"Casablanca","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"MEDIOUNA","h":"Casablanca","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"TAMARIS","h":"Casablanca","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"LEMKANSSA","h":"Casablanca","t":"VR","c":null,"s":"J+6","d":"000001"},{"n":"TIT MELIL","h":"Casablanca","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"DAR BOUAZZA","h":"Casablanca","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"SIDI RAHAL","h":"Casablanca","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"TAZA","h":"Taza","t":"VP","c":"13:00","s":"J+2","d":"011011"},{"n":"TADDART","h":"Taza","t":"VR","c":null,"s":"J+3","d":"100100"},{"n":"GHYATA","h":"Taza","t":"VR","c":null,"s":"J+3","d":"100100"},{"n":"GUERCIF","h":"Taza","t":"VR","c":null,"s":"J+3","d":"100100"},{"n":"BAB MARZZOUGA","h":"Taza","t":"VR","c":null,"s":"J+6","d":"000001"},{"n":"DOUAR ZRIREB","h":"Taza","t":"VR","c":null,"s":"J+6","d":"000001"},{"n":"GHIATA LGHARBYA","h":"Taza","t":"VR","c":null,"s":"J+6","d":"000001"},{"n":"OUED AMLIL","h":"Taza","t":"VR","c":null,"s":"J+6","d":"000001"},{"n":"AIN DFALI","h":"Ouazzane","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"OUED DHAICH","h":"Ouazzane","t":"VR","c":null,"s":"J+3","d":"101001"},{"n":"MACHRA BELKSSIRI","h":"Ouazzane","t":"VR","c":null,"s":"J+3","d":"101001"},{"n":"SOUK LARBAA DU GHARB","h":"Ouazzane","t":"VR","c":null,"s":"J+3","d":"101001"},{"n":"MASMOUDA","h":"Ouazzane","t":"VR","c":null,"s":"J+3","d":"101001"},{"n":"DAR OUM SOULTANE","h":"Meknès","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"AIN EL ORMA","h":"Meknès","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"SFASSIF","h":"Meknès","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"KHEMISSAT","h":"Meknès","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"TIFLET","h":"Meknès","t":"VR","c":null,"s":"J+1","d":"111111"},{"n":"SIDI ALLAL BAHRAOUI","h":"Meknès","t":"VR","c":null,"s":"J+3","d":"100100"},{"n":"KAMONI","h":"Meknès","t":"VR","c":null,"s":"J+3","d":"100100"},{"n":"TIMAHDITE","h":"Meknès","t":"VR","c":null,"s":"J+3","d":"100100"},{"n":"ITZER","h":"Meknès","t":"VR","c":null,"s":"J+3","d":"100100"},{"n":"OUALEGH","h":"Meknès","t":"VR","c":null,"s":"J+3","d":"100100"},{"n":"BOULAAJOUL","h":"Meknès","t":"VR","c":null,"s":"J+3","d":"100100"},{"n":"ZAYDA","h":"Meknès","t":"VR","c":null,"s":"J+3","d":"100100"},{"n":"TADDAMOUT","h":"Meknès","t":"VR","c":null,"s":"J+3","d":"100100"},{"n":"MIDELT","h":"Meknès","t":"VR","c":null,"s":"J+3","d":"100100"}]};
+/*PLAN_DATA_END*/
+
+/* ====================================================================
+   2. PARAMÈTRES — à ajuster avec l'exploitation Tawssil
+   ==================================================================== */
+const CONFIG = {
+  /* Parcours : ramassage → tri au hub d'origine et départ le soir même vers le hub central
+     → arrivée au hub central dans la nuit → hub de destination après le délai du plan (J+N depuis Casablanca)
+     → livraison au premier jour de passage. */
+  hubCentral: "Casablanca",
+  delaiVersHubCentral: {          // jours ouvrés supplémentaires pour qu'un hub éloigné rejoigne Casablanca.
+  },                              // Par défaut : délai du hub depuis Casablanca − 1 (Fès, Meknès… = 0 ; Nador, Al Hoceima… = 1 ; Dakhla = 2). Ex. : "Dakhla": 3
+  delaiMemeHub: 1,                // origine et destination sur le même hub : ramassé à J, livrable à J+1
+  jourSupplementaireVR: true,     // +1 jour ouvré quand le plan donne à une ville régionale un délai supérieur à celui de son hub
+  liaisonsDirectes: {             // jours ouvrés entre deux hubs reliés sans passer par Casablanca. Ex. : "Fès|Taza": 1
+  },
+  cutoffParDefaut: "12:00",
+  journal: ""                     // statistiques d'utilisation anonymes ; renseigner ex. "log.php" pour activer
+};
+
+/* Jours fériés : aucun ramassage ni livraison. Les dimanches sont toujours chômés.
+   p:1 = date prévisionnelle (fête religieuse, dépend de l'observation du croissant lunaire). */
+const JOURS_FERIES = [
+  {d:"2026-01-01",n:"Nouvel An"},{d:"2026-01-11",n:"Manifeste de l'Indépendance"},{d:"2026-01-14",n:"Nouvel An amazigh"},
+  {d:"2026-03-20",n:"Aïd al-Fitr"},{d:"2026-03-21",n:"Aïd al-Fitr (2e jour)"},{d:"2026-05-01",n:"Fête du Travail"},
+  {d:"2026-05-27",n:"Aïd al-Adha"},{d:"2026-05-28",n:"Aïd al-Adha (2e jour)"},{d:"2026-06-17",n:"1er Moharram"},
+  {d:"2026-07-30",n:"Fête du Trône"},{d:"2026-08-14",n:"Journée Oued Eddahab"},{d:"2026-08-20",n:"Révolution du Roi et du Peuple"},
+  {d:"2026-08-21",n:"Fête de la Jeunesse"},{d:"2026-08-25",n:"Aïd al-Mawlid"},{d:"2026-08-26",n:"Aïd al-Mawlid (2e jour)"},
+  {d:"2026-10-31",n:"Fête de l'Unité"},{d:"2026-11-06",n:"Marche Verte"},{d:"2026-11-18",n:"Fête de l'Indépendance"},
+
+  {d:"2027-01-01",n:"Nouvel An"},{d:"2027-01-11",n:"Manifeste de l'Indépendance"},{d:"2027-01-14",n:"Nouvel An amazigh"},
+  {d:"2027-03-10",n:"Aïd al-Fitr",p:1},{d:"2027-03-11",n:"Aïd al-Fitr (2e jour)",p:1},{d:"2027-05-01",n:"Fête du Travail"},
+  {d:"2027-05-17",n:"Aïd al-Adha",p:1},{d:"2027-05-18",n:"Aïd al-Adha (2e jour)",p:1},{d:"2027-06-06",n:"1er Moharram",p:1},
+  {d:"2027-07-30",n:"Fête du Trône"},{d:"2027-08-14",n:"Journée Oued Eddahab"},{d:"2027-08-15",n:"Aïd al-Mawlid",p:1},
+  {d:"2027-08-16",n:"Aïd al-Mawlid (2e jour)",p:1},{d:"2027-08-20",n:"Révolution du Roi et du Peuple"},{d:"2027-08-21",n:"Fête de la Jeunesse"},
+  {d:"2027-10-31",n:"Fête de l'Unité"},{d:"2027-11-06",n:"Marche Verte"},{d:"2027-11-18",n:"Fête de l'Indépendance"},
+
+  {d:"2028-01-01",n:"Nouvel An"},{d:"2028-01-11",n:"Manifeste de l'Indépendance"},{d:"2028-01-14",n:"Nouvel An amazigh"},
+  {d:"2028-02-27",n:"Aïd al-Fitr",p:1},{d:"2028-02-28",n:"Aïd al-Fitr (2e jour)",p:1},{d:"2028-05-01",n:"Fête du Travail"},
+  {d:"2028-05-06",n:"Aïd al-Adha",p:1},{d:"2028-05-07",n:"Aïd al-Adha (2e jour)",p:1},{d:"2028-05-26",n:"1er Moharram",p:1},
+  {d:"2028-07-30",n:"Fête du Trône"},{d:"2028-08-04",n:"Aïd al-Mawlid",p:1},{d:"2028-08-05",n:"Aïd al-Mawlid (2e jour)",p:1},
+  {d:"2028-08-14",n:"Journée Oued Eddahab"},{d:"2028-08-20",n:"Révolution du Roi et du Peuple"},{d:"2028-08-21",n:"Fête de la Jeunesse"},
+  {d:"2028-10-31",n:"Fête de l'Unité"},{d:"2028-11-06",n:"Marche Verte"},{d:"2028-11-18",n:"Fête de l'Indépendance"}
+];
+
+/* Noms affichés (sinon : nom du plan en casse normale) */
+const NOMS = {"FES":"Fès","MEKNES":"Meknès","SALE":"Salé","TETOUAN":"Tétouan","ELJADIDA":"El Jadida","HOCEIMA":"Al Hoceima",
+  "LAAYOUNE":"Laâyoune","LAAYOUNE PORT":"Laâyoune Port","BENI MELLAL":"Béni Mellal","TANTAN":"Tan-Tan","PLAGE SKHIRAT":"Plage Skhirat",
+  "COMMUNIE MEJJI":"Commune Mejji","KALAAT SRAGHNA":"Kelâat Sraghna","KELAAT MGOUNA":"Kelâat M'Gouna","SALA AL JADIDA":"Sala Al Jadida",
+  "TAROUDANTE":"Taroudant","IFRANE":"Ifrane","MASSIRA 1/2":"Massira 1/2","OURIKA / RTE OURIKA":"Ourika / Route de l'Ourika"};
+
+/* Alias : nom arabe + orthographes courantes. Clé = nom exact du plan. */
+const ALIASES = {
+"ERRACHIDIA":["الرشيدية","Er-Rachidia","Rachidia","Ksar Es Souk"],"AOUFOUS":["أوفوس"],"ERFOUD":["أرفود"],"RISSANI":["الريصاني","Rissani"],
+"MERZOGA":["مرزوكة","Merzouga"],"GOULMIMA":["كلميمة"],"TINEJDAD":["تنجداد"],"TINGHIR":["تنغير","Tinerhir"],"RICHE":["الريش","Rich","Er Rich"],
+"MARRAKECH":["مراكش","Marrakesh","Marrakch"],"BENGUERIR":["ابن جرير","Ben Guerir","Bengrir","Ibn Guerir"],"SIDI BOUATMAN":["سيدي بوعثمان","Sidi Bou Othmane"],
+"OUHAT SIDI BRAHIM":["واحة سيدي إبراهيم","Ouahat Sidi Brahim"],"BELAAGUID":["بلعكيد"],"TAMLALT":["تاملالت"],"LOUIDAN":["لويدان"],
+"OULAD HASSOUN":["أولاد حسون"],"HAD RAS EL AIN":["حد راس العين"],"TAHNAOUT":["تحناوت"],"OURIKA / RTE OURIKA":["أوريكة","Ourika"],
+"AIT OURIR":["أيت أورير"],"CHWITAR":["الشويطر","Chouiter"],"LOUDAYA":["الوداية","Oudaya"],"MEJJAT":["مجاط"],"MZOUDA":["مزودة"],
+"MZOUDIA":["المزوضية"],"CHICHAOUA":["شيشاوة"],"FROUGA":["فروكة"],"IMINTANOUT":["إمنتانوت"],"TAMSLOUHT":["تامصلوحت"],"NAKHIL":["النخيل"],
+"TAMNSOURT":["تامنصورت","Tamansourt"],"OUARZAZATE":["ورزازات"],"TARMIGT":["ترميكت"],"IDELSANE":["إدلسان"],"SKOURA":["سكورة"],
+"AIT SEDRATE":["أيت سدرات"],"KELAAT MGOUNA":["قلعة مكونة","Kelaa Mgouna"],"SOUK KHEMIS DADES":["سوق الخميس دادس"],
+"BOUMALNE DADES":["بومالن دادس","Boumalne"],"AGDEZ":["أكدز"],"TANSIKHT":["تانسيخت"],"TINZOULINE":["تنزولين"],"ZAGORA":["زاكورة"],
+"IGHREM NOUGDAL":["إغرم نوكدال"],"AGOUIM":["أكويم"],"AMERZGANE":["أمرزكان"],
+"ELJADIDA":["الجديدة","El Jadida","Jadida","Mazagan"],"MOULAY ABDELAH AMGHAR":["مولاي عبد الله أمغار","Moulay Abdellah"],"SIDI BOUZID":["سيدي بوزيد"],
+"JORF SFAR":["الجرف الأصفر","Jorf Lasfar"],"SIDI ABED":["سيدي عابد"],"HAD OLD FRAJ":["حد أولاد فرج","Ouled Frej"],"OLD GHANAM":["أولاد غانم","Ouled Ghanem"],
+"CHTOUKA":["شتوكة"],"AZEMOUR":["أزمور","Azemmour"],"SIDI BANOUR":["سيدي بنور","Sidi Bennour"],"ZAOUIAT SIDI SMAIL":["زاوية سيدي إسماعيل","Sidi Smail"],
+"OUALIDIA":["الوليدية"],"ZEMAMRA":["الزمامرة","Khemis Zemamra"],
+"TEMARA":["تمارة"],"AIN AATIQ":["عين عتيق","Ain Attig"],"SEKHIRAT":["الصخيرات","Skhirat"],"TAMESNA":["تامسنا"],
+"SIDI YAHYA ZAER":["سيدي يحيى زعير"],"AIN AOUDA":["عين عودة"],"MERS EL KHEIR":["مرس الخير"],"BASSATIN EL MENZEH":["بساتين المنزه"],"HARHOURA":["الهرهورة"],
+"SABAH":["الصباح"],"MASSIRA 1/2":["المسيرة","Massira"],"WIFAQ":["الوفاق"],"GUICH OUDAYA":["كيش الوداية"],"PLAGE SKHIRAT":["شاطئ الصخيرات"],
+"ROMMANI":["الرماني"],"SEBT EL MARCHOUCH":["سبت مرشوش"],"HAD LABRACHOUA":["حد البراشوة"],
+"GUELMIM":["كلميم","Goulimine"],"BOIZAKARNE":["بويزكارن","Bouizakarne"],"IMI NFAST":["إمي نفاست"],"TANTAN":["طانطان","Tan Tan"],
+"KENITRA":["القنيطرة"],"SIDI TAIBI":["سيدي الطيبي"],"MEHDIA":["المهدية"],"SIDI ALLAL TAZI":["سيدي علال التازي"],"DAR GUEDDARI":["دار الكداري"],
+"SIDI YAHYA":["سيدي يحيى الغرب","Sidi Yahya El Gharb"],"OULED BOURAHMA":["أولاد بورحمة"],"NKHAKHSA":["النخاخسة"],
+"SIDI SLIMANE":["سيدي سليمان"],"SIDI KACEM":["سيدي قاسم"],"AIN KARMA":["عين كرمة"],"MOULAY DRISS ZERHOUN":["مولاي إدريس زرهون","Moulay Idriss"],
+"ZAOUIA SIDI KACEM":["زاوية سيدي قاسم"],"OUAZZANE":["وزان","Ouezzane"],"JORF MALHA":["جرف الملحة","Jorf El Melha"],
+"SALE":["سلا","Salé"],"SALA AL JADIDA":["سلا الجديدة"],"BOULKNADEL":["بوقنادل","Bouknadel"],
+"FES":["فاس","Fez","Fès"],"SEFROU":["صفرو"],"BHALIL":["البهاليل"],"AIN TAOUJTAT":["عين تاوجطات"],"OULED TAIBE":["أولاد الطيب"],
+"NADOR":["الناظور"],"SELOUANE":["سلوان"],"AL AROUI":["العروي"],"BNI ANSAR":["بني انصار","Beni Enzar"],"FARKHANA":["فرخانة"],"ZGHANGHAN":["زغنغن"],
+"DRIOUCH":["الدريوش"],"MIDAR":["ميضار"],"TIZTOUTINE":["تزطوطين"],
+"HOCEIMA":["الحسيمة","Al Hoceima"],"AJDIR":["أجدير"],"BOUKIDAN":["بوكيدان"],"BNI BOUAYACH":["بني بوعياش"],"IMZOUREN":["إمزورن"],"TALA YOUSSEF":["تالا يوسف"],
+"IZEMMOUREN":["إزمورن"],"AIT KAMRA":["أيت قمرة"],"ROUADI":["الرواضي"],"BNI BOUFRAH":["بني بوفراح"],"TARGUIST":["تارجيست"],"BNI HADIFA":["بني حذيفة"],
+"BNI ABDELLAH":["بني عبد الله"],"TAMSAMAN":["تمسمان"],"BOUDINAR":["بودينار"],"OULAD AMGHAR":["أولاد أمغار"],
+"OUJDA":["وجدة"],"BNIDRAR":["بني درار"],"AHFIR":["أحفير"],"AKLIM":["أكليم"],"SAIDIA":["السعيدية"],"BERKANE":["بركان"],"REGAGADA":["الركادة"],
+"TAOURIRT":["تاوريرت"],"LAAYOUNE CHARKIA":["العيون الشرقية","El Aioun Sidi Mellouk"],"JRADA":["جرادة","Jerada"],"NAIIMA":["النعيمة"],
+"DAKHLA":["الداخلة"],"RABAT":["الرباط"],"TAROUDANTE":["تارودانت","Taroudant"],"OULAD DAHOU":["أولاد داحو"],"CHRARDA":["الشراردة"],"AIT IAAZA":["أيت إعزة"],
+"SEBT EL GUERDANE":["سبت الكردان"],"OULED TEIMA":["أولاد تايمة","Houara"],
+"AGADIR":["أكادير"],"INEZGANE":["إنزكان"],"DCHEIRA":["الدشيرة"],"AIT MELLOUL":["أيت ملول"],"ANZA":["أنزا"],"TAMRAGHT":["تمراغت"],"AOURIR":["أورير"],
+"TAGHAZAOUT":["تغازوت","Taghazout"],"SIDI BIBI":["سيدي بيبي"],"AIT AMIRA":["أيت عميرة"],"BIOUGRA":["بيوكرى"],"TIN MANSOUR":["تين منصور"],"BELFAA":["بلفاع"],
+"LEQLIAA":["القليعة","Lqliaa"],"AZROU":["أزرو"],"TEMSIA":["التمسية"],"DRARGA":["الدراركة"],
+"TIZNIT":["تزنيت"],"MASSA":["ماسة"],"AGLOU":["أكلو"],"TIGHMI":["تيغمي"],"OULED JERRAR":["أولاد جرار"],"MIRLEFT":["ميرلفت"],"SIDI IFNI":["سيدي إفني","Ifni"],
+"LAKHSAS":["الأخصاص"],"TAFRAOUTE":["تافراوت","Tafraout"],
+"SAFI":["آسفي"],"YOUSOUFIA":["اليوسفية","Youssoufia"],"ECHEMMAIA":["الشماعية","Chemaia"],"SEBT GZOULA":["سبت جزولة"],"SOUIRIA":["الصويرية"],
+"EL BADOUZA":["البدوزة"],"BOUGUEDRA":["بوكدرة"],"DAR SI ISSA":["دار سي عيسى"],"JAMAA SHAIM":["جمعة سحيم","Jemaat Shaim"],"HAD HRARA":["حد احرارة"],
+"ESSAOUIRA":["الصويرة","Mogador"],"OUNAGHA":["أوناغة"],"TLAT EL HENCHANE":["ثلاثاء الحنشان"],"COMMUNIE MEJJI":["مجي","Mejji"],"TALMEST":["تالمست"],
+"HAD DRAA":["حد الدرا"],"TAFETACHTE":["تافتاشت"],"SIDI EL MOKHTAR":["سيدي المختار"],"EL GHAZOUA":["الغزوة"],"SMIMOU":["سميمو"],"TMANAR":["تمنار","Tamanar"],
+"MEKNES":["مكناس","Meknès"],"OUISLANE":["ويسلان"],"EL HAJEB":["الحاجب"],"IFRANE":["إفران"],"BOUFEKRAN":["بوفكران"],"RASS JERRY":["راس جري"],
+"SEBT HAJHOUJ":["سبت جحجوح","Sebt Jahjouh"],"AGOURAY":["أكوراي"],"EL HAJ KADOUR":["الحاج قدور"],"BOUDERBALA":["بودربالة"],"SBAA AYOUN":["سبع عيون"],
+"OUED JDIDA":["واد الجديدة"],"DKHISSA":["الدخيسة"],"SIDI AADI":["سيدي عدي"],"AIN LOUHE":["عين اللوح","Ain Leuh"],"TIGHZA":["تيغزة"],"MRIRT":["مريرت"],
+"TANGER":["طنجة","Tangier","Tanja"],"GZENAYA":["اكزناية","Gueznaia"],"ASSILAH":["أصيلة","Asilah"],"SOUQ KHMISS SAHEL":["سوق خميس الساحل"],
+"LARACHE":["العرائش"],"EL AOUAMRA":["العوامرة"],"KSAR EL KBIR":["القصر الكبير","Ksar El Kebir"],"KSAR EL SGHIR":["القصر الصغير","Ksar Sghir"],
+"OUEDALLYEN":["واد اليان","Oued Aliane"],"SIDI QANQOUCH":["سيدي قنقوش"],
+"TETOUAN":["تطوان","Tetouane","Tétouan"],"MARTIL":["مرتيل"],"FNIDEQ":["الفنيدق"],"MEDIQ":["المضيق","Mdiq"],"MARINA SMIR":["مارينا سمير"],"KABILA":["كابيلا"],
+"CAPO NEGRO":["كابو نيكرو"],"AZLA":["أزلا"],"AMSA":["أمسا"],"OUED LAOU":["واد لاو"],"BAB TAZZA":["باب تازة","Bab Taza"],
+"CHEFCHAOUEN":["شفشاون","Chaouen","Chefchaouene","Xauen","الشاون"],"BNI HASSAN":["بني حسان"],"BENKARICHE":["بن قريش"],"BAB BERED":["باب برد"],
+"BENI MELLAL":["بني ملال"],"KALAAT SRAGHNA":["قلعة السراغنة","El Kelaa des Sraghna"],"ATAOUIA":["العطاوية"],"OULED ZMAM":["أولاد زمام"],"SIDI JABER":["سيدي جابر"],
+"OULED ALI":["أولاد علي"],"MGHILA":["مغيلة"],"HAD LBRADIA":["حد البرادية"],"FKIH BEN SALAH":["الفقيه بن صالح","Fquih Ben Salah"],"OULED MBAREK":["أولاد امبارك"],
+"OULED MOUSSA":["أولاد موسى"],"AFOURAR":["أفورار"],"DAOUAR SAHRIJ":["دوار الصهريج"],"SOUK SEBT OULAD NEMA":["سوق السبت أولاد النمة","Souk Sebt"],
+"OULED AYAD":["أولاد عياد"],"IMLIL (DEMNATE)":["إمليل"],"FOUM JAMAA":["فم الجمعة"],"DEMNAT":["دمنات","Demnate"],"TASSAOUT":["تساوت"],"FOUM ANSER":["فم أنسر"],
+"AZILAL":["أزيلال"],"TANANT":["تنانت"],"OUAOUIZEGHT":["واويزغت"],"OULAD MRAH":["أولاد امراح"],"BIN LWIDAN":["بين الويدان","Bin El Ouidane"],
+"OULAD ZIDOUH":["أولاد زيدوح"],"OULAD YAICHE":["أولاد يعيش"],"OULED YOUSSEF":["أولاد يوسف"],"OLD SAID LOUED":["أولاد سعيد الواد"],"AIT ATTAB":["أيت عتاب"],
+"BNI AAYAT":["بني عياط"],"BZOU":["بزو"],"TANOUGHA":["تانوغة"],"IGHRAM LAALAM":["إغرم العلام"],"KASBAT TADLA":["قصبة تادلة","Kasba Tadla"],
+"ZAOUIAT CHEIKH":["زاوية الشيخ"],"LAKSIBA":["القصيبة"],"AIT ISHAK":["أيت إسحاق"],"OUAOUMANA":["واومانة"],"TIGHASALIN":["تيغسالين"],"TAGZIRT":["تاكزيرت"],
+"KHENIFRA":["خنيفرة"],"KHOURIBGA":["خريبكة"],"OUED ZEM":["وادي زم","Oued Zem"],"BEJAAD":["أبي الجعد","Boujad"],"BIR MEZOUI":["بئر مزوي"],
+"BOUJNIBA":["بوجنيبة"],"BOULANOUAR":["بولنوار"],"HATTANE":["حطان"],"EL GARA":["الكارة"],"TLAT LOULED":["ثلاثاء الولاد"],"BEN HMED":["ابن احمد","Ben Ahmed"],
+"SIDI HAJJAJ":["سيدي حجاج"],"LAAYOUNE PORT":["ميناء العيون","El Marsa"],"FOUM EL OUAD":["فم الواد"],"LAAYOUNE":["العيون","El Aaiun","Layoune","Laâyoune"],
+"SETTAT":["سطات"],"GUISSER":["كيسر"],"EL BROUJ":["البروج"],"BERRECHID":["برشيد"],"DEROUA":["الدروة"],"NOUACEUR":["النواصر"],"BIR JDID":["البئر الجديد"],
+"HAD SOUALEM":["حد السوالم"],"MOHAMMEDIA":["المحمدية"],"AIN HAROUDA":["عين حرودة"],"CHALALAT":["الشلالات"],"BNI KHLAF":["بني يخلف","Beni Yakhlef"],
+"FEDALA":["فضالة"],"BOUZNIKA":["بوزنيقة"],"BEN SLIMAN":["بن سليمان","Benslimane"],"MANSOURIA":["المنصورية"],
+"CASABLANCA":["الدار البيضاء","كازا","Casa","Dar El Beida","Dar Beida"],"BOUSKOURA":["بوسكورة"],"MEDIOUNA":["مديونة"],"TAMARIS":["تماريس"],"TIT MELIL":["تيط مليل"],
+"DAR BOUAZZA":["دار بوعزة"],"SIDI RAHAL":["سيدي رحال"],"TAZA":["تازة"],"GHYATA":["غياثة"],"GUERCIF":["جرسيف"],"BAB MARZZOUGA":["باب مرزوقة"],
+"GHIATA LGHARBYA":["غياثة الغربية"],"OUED AMLIL":["واد أمليل"],"AIN DFALI":["عين الدفالي"],"MACHRA BELKSSIRI":["مشرع بلقصيري","Mechra Bel Ksiri"],
+"SOUK LARBAA DU GHARB":["سوق الأربعاء الغرب","Souk El Arbaa"],"MASMOUDA":["مصمودة"],"AIN EL ORMA":["عين عرمة"],"KHEMISSAT":["الخميسات"],"TIFLET":["تيفلت"],
+"SIDI ALLAL BAHRAOUI":["سيدي علال البحراوي"],"TIMAHDITE":["تيمحضيت"],"ITZER":["إيتزر"],"BOULAAJOUL":["بولعجول"],"ZAYDA":["زايدة"],"MIDELT":["ميدلت"]
+};
+
+/* Villes connues absentes du plan : permettent de répondre « non desservie » sans proposer une ville au nom voisin. */
+const HORS_PLAN = [
+["Taounate","تاونات","Taounat"],["Karia Ba Mohammed","قرية با محمد"],["Tissa","تيسة"],["Ghafsai","غفساي"],["Moulay Yacoub","مولاي يعقوب"],
+["Sidi Harazem","سيدي حرازم"],["Imouzzer Kandar","إيموزار كندر"],["Boulemane","بولمان"],["Missour","ميسور"],["Outat El Haj","أوطاط الحاج"],
+["Tahla","تاهلة"],["Aknoul","أكنول"],["Figuig","فكيك"],["Bouarfa","بوعرفة"],["Tata","طاطا"],["Assa","أسا"],["Smara","السمارة","Es Semara"],
+["Boujdour","بوجدور"],["Tarfaya","طرفاية"],["Akka","أقا"],["Foum Zguid","فم زكيد"],["Ain Cheggag","عين الشقف"],["Ribat El Kheir","رباط الخير"],
+["Arbaoua","عرباوة"],["Lalla Mimouna","لالة ميمونة"],["Moulay Bousselham","مولاي بوسلهام"],["Oulmes","والماس"],["Ait Baha","أيت باها"],
+["Taliouine","تالوين"],["Tamegroute","تامكروت"],["Mhamid El Ghizlane","محاميد الغزلان"],["Jebha","الجبهة"],["Issaguen","إساكن","Ketama"],
+["Ain Bni Mathar","عين بني مطهر"],["Debdou","دبدو"],["Zaio","زايو"],["Kariat Arkmane","قرية أركمان"],["Ras El Ma","رأس الماء"],
+["Aoulouz","أولوز"],["Skhour Rehamna","الصخور الرحامنة"],["Imsouane","إمسوان"],["Amizmiz","أمزميز"],["Asni","أسني"],["Ouirgane","ويركان"],
+["Aousserd","أوسرد"],["Bir Gandouz","بئر كندوز"],["Guelta Zemmour","كلتة زمور"],["El Menzel","المنزل"],["Bni Tadjit","بني تجيت"]
+];
+
+/* ====================================================================
+   3. NORMALISATION & RECHERCHE PHONÉTIQUE (français / arabe)
+   ==================================================================== */
+const AR_RE = /[؀-ۿ]/;
+const AR2LAT = {"ا":"a","ب":"b","ت":"t","ث":"t","ج":"j","ح":"h","خ":"kh","د":"d","ذ":"d","ر":"r","ز":"z","س":"s","ش":"ch","ص":"s","ض":"d","ط":"t","ظ":"d",
+  "ع":"","غ":"gh","ف":"f","ق":"k","ك":"k","ل":"l","م":"m","ن":"n","ه":"h","و":"ou","ي":"i","ء":"","ڤ":"v","گ":"g","ڭ":"g","ة":""};
+
+function normLat(s){ return s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim(); }
+function stripArtLat(s){ return s.replace(/^(el|al|l)\s+/,"").replace(/^(el|al)(?=[bcdfghjklmnpqrstvxz])/,""); }
+function normAr(s){
+  return s.replace(/[ً-ٰٟـ]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي")
+          .replace(/[^ء-يڤگڭ ]/g," ").replace(/\s+/g," ").trim();
+}
+function arToLat(s){ // s : arabe normalisé
+  return s.split(" ").map(w => {
+    if (w.length > 2) w = w.replace(/[ةه]$/,"");
+    return Array.from(w).map(c => AR2LAT[c] !== undefined ? AR2LAT[c] : "").join("'"); // ' empêche les faux digrammes (ت+ح ≠ th)
+  }).join(" ");
+}
+function phonBase(s){ // s : latin normalisé sans espaces
+  return s.replace(/tch|sch|ch|sh/g,"x").replace(/dj/g,"j").replace(/kh|gh/g,"k").replace(/ph/g,"f").replace(/th/g,"t").replace(/dh/g,"d")
+          .replace(/ou/g,"u").replace(/'/g,"").replace(/w/g,"u").replace(/y/g,"i").replace(/gu(?=[ei])/g,"k").replace(/c(?=[ei])/g,"s").replace(/[cqg]/g,"k")
+          .replace(/(.)\1+/g,"$1");
+}
+function phon(b){ return b.replace(/[aeiou]+/g,"a").replace(/(.)a$/,"$1"); }
+function skel(b){ return b.replace(/[aeiou]/g,""); }
+
+function prep(raw){
+  const isAr = AR_RE.test(raw);
+  let lat, latNA, ar = "", arNA = "", arJoin = "", arJoinNA = "";
+  if (isAr) {
+    const n = normAr(raw);
+    ar = n.replace(/ /g,"").replace(/ة/g,"ه");
+    arNA = n.split(" ").map(w => w.replace(/^ال(?=..)/,"")).join("").replace(/ة/g,"ه");
+    lat = arToLat(n);
+    latNA = arToLat(n.split(" ").map(w => w.replace(/^ال(?=..)/,"")).join(" "));
+    arJoin = lat.replace(/ /g,"'"); arJoinNA = latNA.replace(/ /g,"'");
+  } else {
+    lat = normLat(raw); latNA = stripArtLat(lat);
+  }
+  const norm = lat.replace(/[ ']/g,""), normNA = latNA.replace(/[ ']/g,"");
+  lat = lat.replace(/'/g,"");
+  const b = phonBase(isAr ? arJoin : norm), bNA = phonBase(isAr ? arJoinNA : normNA);
+  return { raw, isAr, ar, arNA, norm, normNA, words: lat.split(" "), phon: phon(b), phonNA: phon(bNA), skel: skel(b), skelNA: skel(bNA) };
+}
+
+function lev(a, b){
+  if (a === b) return 0; if (!a.length) return b.length; if (!b.length) return a.length;
+  let prev = Array.from({length: b.length + 1}, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j-1] + 1, prev[j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[b.length];
+}
+
+function scoreKey(q, k){
+  if (q.isAr && k.isAr) {
+    if (q.ar === k.ar || q.ar === k.arNA || q.arNA === k.arNA) return 100;
+    if (q.ar.length >= 2 && (k.ar.startsWith(q.ar) || k.arNA.startsWith(q.arNA))) return 84;
+    if (q.ar.length >= 3 && k.ar.includes(q.ar)) return 66;
+  }
+  if (!q.isAr && !k.isAr) {
+    if (q.norm === k.norm || q.normNA === k.normNA) return 100;
+    if (q.phon === k.phon || q.phon === k.phonNA || q.phonNA === k.phonNA) return 96;
+    if (q.norm.length >= 2 && (k.norm.startsWith(q.norm) || k.normNA.startsWith(q.normNA))) return 85;
+    if (q.norm.length >= 2 && k.words.some(w => w.startsWith(q.norm))) return 80;
+  }
+  if (q.skel.length >= 3 && (q.skel === k.skel || q.skel === k.skelNA || q.skelNA === k.skelNA)) return q.isAr ? 88 : 86;
+  if (!q.isAr && q.phon.length >= 3 && (k.phon.startsWith(q.phon) || k.phonNA.startsWith(q.phonNA))) return 75;
+  if (q.isAr && q.skel.length >= 3 && (k.skel.startsWith(q.skel) || k.skelNA.startsWith(q.skelNA))) return 70;
+  if (!q.isAr && q.norm.length >= 3 && k.norm.includes(q.norm)) return 65;
+  if (!q.isAr && !k.isAr && q.norm.length >= 4) {
+    const s1 = 1 - lev(q.norm, k.norm) / Math.max(q.norm.length, k.norm.length);
+    const s2 = 1 - lev(q.phon, k.phon) / Math.max(q.phon.length, k.phon.length);
+    const s = Math.max(s1, s2);
+    if (s >= 0.72) return Math.round(40 + 30 * s);
+  }
+  if (q.isAr && q.skel.length >= 3 && k.skel.length >= 3 && lev(q.skel, k.skel) <= 1) return 60;
+  return 0;
+}
+
+/* ====================================================================
+   4. MODÈLE
+   ==================================================================== */
+const DAY_SHORT = ["Lun","Mar","Mer","Jeu","Ven","Sam"];
+const DAY_LONG = ["lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+function titleCase(s){ return s.toLowerCase().replace(/(^|[\s\/(\-'])([a-z])/g,(m,a,b)=>a+b.toUpperCase()); }
+function parseSla(s){ const n = (s.match(/\d+/g) || ["1"]).map(Number); return {min: Math.min(...n), max: Math.max(...n)}; }
+
+const CITIES = PLAN.villes.map((v, i) => {
+  const key = v.n.replace(/\s+/g," ").trim();
+  const al = (ALIASES[v.n] || ALIASES[key] || []);
+  return Object.assign({}, v, { id: "c" + i, served: true, label: NOMS[key] || titleCase(key),
+    ar: al.find(a => AR_RE.test(a)) || "", sla: parseSla(v.s),
+    keys: [key, ...al].map(prep) });
+});
+const NOT_SERVED = HORS_PLAN.map((x, i) => ({ id: "n" + i, served: false, label: x[0], ar: x[1] || "", keys: x.filter(Boolean).map(prep) }));
+const ALL = CITIES.concat(NOT_SERVED);
+const BY_ID = Object.fromEntries(ALL.map(c => [c.id, c]));
+
+const HUB_LEAD = {}, HUB_CUT = {};
+CITIES.forEach(c => {
+  if (c.t === "VP") {
+    if (HUB_LEAD[c.h] == null || c.sla.min < HUB_LEAD[c.h]) HUB_LEAD[c.h] = c.sla.min;
+    if (c.c && !HUB_CUT[c.h]) HUB_CUT[c.h] = c.c;
+  }
+});
+CITIES.forEach(c => { if (HUB_LEAD[c.h] == null) HUB_LEAD[c.h] = c.sla.min; });
+
+function search(text, opts){
+  opts = opts || {};
+  const t = text.trim(); if (!t) return [];
+  const q = prep(t);
+  if (!q.norm && !q.ar) return [];
+  const pool = opts.servedOnly ? CITIES : ALL;
+  const res = [];
+  for (const c of pool) {
+    let best = 0; for (const k of c.keys) { const s = scoreKey(q, k); if (s > best) best = s; if (best === 100) break; }
+    if (best >= (opts.min || 55)) res.push({ c, s: best });
+  }
+  res.sort((a, b) => b.s - a.s || (b.c.served - a.c.served) || ((a.c.t === "VP" ? 0 : 1) - (b.c.t === "VP" ? 0 : 1)) || a.c.label.length - b.c.label.length);
+  const top = res.length ? res[0].s : 0;
+  return res.filter(r => top < 96 || r.s >= 80).slice(0, opts.limit || 8); // nom reconnu : on masque les ressemblances lointaines
+}
+
+/* ====================================================================
+   5. CALENDRIER & ESTIMATION
+   ==================================================================== */
+const HOL = new Map(JOURS_FERIES.map(h => [h.d, h]));
+const pad = n => String(n).padStart(2, "0");
+const ymd = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const dow = d => (d.getDay() + 6) % 7; // 0 = lundi … 6 = dimanche
+const isWorkday = d => dow(d) < 6 && !HOL.has(ymd(d));
+const servesOn = (c, d) => dow(d) < 6 && c.d[dow(d)] === "1" && !HOL.has(ymd(d));
+
+function nextService(c, from, hits){
+  for (let i = 0; i < 90; i++) {
+    const d = addDays(from, i);
+    if (servesOn(c, d)) return d;
+    if (hits && HOL.has(ymd(d)) && dow(d) < 6 && c.d[dow(d)] === "1") hits.add(ymd(d));
+  }
+  return null;
+}
+function addWorkdays(d, n, hits){
+  let x = d, k = 0;
+  while (k < n) { x = addDays(x, 1); if (isWorkday(x)) k++; else if (hits && HOL.has(ymd(x))) hits.add(ymd(x)); }
+  return x;
+}
+const toCentral = h => h === CONFIG.hubCentral ? 0 : (CONFIG.delaiVersHubCentral[h] ?? Math.max(0, HUB_LEAD[h] - 1));
+const vrExtra = c => CONFIG.jourSupplementaireVR && c.t === "VR" && !c.q && c.sla.min > HUB_LEAD[c.h] ? 1 : 0;
+
+/* Dates de chaque étape pour un ramassage le jour p */
+function route(o, d, p, hits){
+  const r = { pickup: p, sameHub: o.h === d.h, direct: null, central: null, destHub: null };
+  let ready;
+  if (r.sameHub) {
+    r.destHub = p;
+    ready = addWorkdays(p, CONFIG.delaiMemeHub, hits);
+  } else {
+    const direct = CONFIG.liaisonsDirectes[o.h + "|" + d.h] ?? CONFIG.liaisonsDirectes[d.h + "|" + o.h];
+    if (direct != null) {
+      r.direct = direct;
+      r.destHub = addWorkdays(p, direct, hits);
+      ready = r.destHub;
+    } else {
+      const n = toCentral(o.h);
+      r.central = n ? addWorkdays(p, n, hits) : p;                 // arrivée au hub central (dans la nuit)
+      if (d.h === CONFIG.hubCentral) { r.destHub = r.central; ready = addWorkdays(r.central, HUB_LEAD[d.h], hits); }
+      else { r.destHub = addWorkdays(r.central, HUB_LEAD[d.h], hits); ready = r.destHub; }
+    }
+    if (vrExtra(d)) ready = addWorkdays(ready, 1, hits);
+  }
+  r.delivery = nextService(d, ready, hits);
+  return r;
+}
+
+function estimate(o, cutoff, d, created){
+  const hits = new Set();
+  const [ch, cm] = cutoff.split(":").map(Number);
+  const afterCut = created.getHours() * 60 + created.getMinutes() > ch * 60 + cm;
+  const day0 = new Date(created.getFullYear(), created.getMonth(), created.getDate());
+  const pickup = nextService(o, afterCut ? addDays(day0, 1) : day0, hits);
+  if (!pickup) return null;
+  const r = route(o, d, pickup, hits);
+  let latest = null;
+  if (o.q || d.q) {
+    const p2 = o.q ? nextService(o, addDays(pickup, 7)) : pickup;
+    const r2 = route(o, d, p2, hits);
+    latest = d.q ? nextService(d, addDays(r2.delivery, 7)) : r2.delivery;
+  }
+  const holidays = [...hits].filter(k => k >= ymd(day0) && k <= ymd(latest || r.delivery)).sort().map(k => HOL.get(k));
+  return Object.assign(r, { afterCut, latest, holidays, calDays: Math.round((r.delivery - day0) / 864e5) });
+}
+
+/* ====================================================================
+   6. MÉMORISATION DE LA VILLE DE RAMASSAGE (localStorage + cookie)
+   ==================================================================== */
+const STORE = "tawssil_ramassage";
+function saveOrigin(v){
+  const s = JSON.stringify(v);
+  try { localStorage.setItem(STORE, s); } catch (e) {}
+  try { document.cookie = STORE + "=" + encodeURIComponent(s) + ";max-age=31536000;path=/;SameSite=Lax"; } catch (e) {}
+}
+function loadOrigin(){
+  let s = null;
+  try { s = localStorage.getItem(STORE); } catch (e) {}
+  if (!s) { const m = document.cookie.match(new RegExp("(?:^|; )" + STORE + "=([^;]*)")); if (m) s = decodeURIComponent(m[1]); }
+  try {
+    const v = s && JSON.parse(s); if (!v) return null;
+    const c = CITIES.find(x => x.n === v.n && x.h === v.h) || CITIES.find(x => x.n === v.n);
+    return c && /^\d{2}:\d{2}$/.test(v.c) ? { city: c, cutoff: v.c } : null;
+  } catch (e) { return null; }
+}
+
+/* ====================================================================
+   7. INTERFACE
+   ==================================================================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const fmtLong = d => d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+const fmtShort = d => d.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" });
+const fmtHol = h => h.n + " (" + fmtShort(new Date(h.d + "T12:00:00")) + (h.p ? ", date prévisionnelle" : "") + ")";
+const typeLabel = t => t === "VP" ? "Ville principale" : "Ville régionale";
+const daysHtml = c => DAY_SHORT.map((x, i) => `<span class="${c.d[i] === "1" ? "on" : ""}" title="${DAY_LONG[i]}">${x}</span>`).join("");
+const daysText = c => { const a = DAY_LONG.filter((_, i) => c.d[i] === "1"); return a.length === 6 ? "du lundi au samedi" : a.join(", "); };
+
+const state = { origin: loadOrigin(), dest: null, created: null };
+
+const ICO = {
+  ok: '<svg class="tws-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>',
+  ko: '<svg class="tws-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>',
+  warn: '<svg class="tws-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>',
+  truck: '<svg class="tws-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>',
+  cal: '<svg class="tws-ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>'
+};
+
+if (PLAN.applicable) $("tws-plan-date").innerHTML = ICO.cal + " Plan applicable au " + esc(new Date(PLAN.applicable + "T12:00:00").toLocaleDateString("fr-FR", {day:"numeric",month:"long",year:"numeric"}));
+
+/* --- Liste déroulante générique --- */
+function combo(input, list, opts){
+  let items = [], active = -1;
+  const close = () => { list.hidden = true; input.setAttribute("aria-expanded", "false"); active = -1; };
+  const paint = () => [...list.children].forEach((li, i) => li.setAttribute("aria-selected", i === active ? "true" : "false"));
+  function render(){
+    items = search(input.value, opts);
+    if (!input.value.trim()) { close(); return; }
+    if (!items.length) {
+      list.innerHTML = `<li class="tws-empty">${opts.servedOnly ? "Aucune ville du plan ne correspond." : "Aucune ville desservie ne correspond à « " + esc(input.value.trim()) + " »."}</li>`;
+    } else {
+      list.innerHTML = items.map((r, i) => {
+        const c = r.c;
+        const meta = c.served ? `Hub ${esc(c.h)} · ${typeLabel(c.t)}` : "Absente du plan de livraison";
+        const tag = opts.servedOnly ? "" : `<span class="tws-li-tag ${c.served ? "" : "ko"}">${c.served ? "Desservie" : "Non desservie"}</span>`;
+        return `<li role="option" id="${list.id}-${i}" data-i="${i}"><span class="tws-pin ${c.served ? "" : "ko"}"></span><span class="tws-li-main"><span class="tws-li-name">${esc(c.label)}${c.ar ? `<span class="tws-ar">${esc(c.ar)}</span>` : ""}</span><br><span class="tws-li-meta">${meta}</span></span>${tag}</li>`;
+      }).join("");
+    }
+    active = items.length ? 0 : -1; paint();
+    list.hidden = false; input.setAttribute("aria-expanded", "true");
+  }
+  input.addEventListener("input", render);
+  input.addEventListener("focus", () => { if (input.value.trim()) render(); });
+  input.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown" && items.length) { e.preventDefault(); if (list.hidden) render(); active = (active + 1) % items.length; paint(); }
+    else if (e.key === "ArrowUp" && items.length) { e.preventDefault(); active = (active - 1 + items.length) % items.length; paint(); }
+    else if (e.key === "Escape") close();
+    else if (e.key === "Enter") {
+      e.preventDefault();
+      const r = items.length ? items[Math.max(active, 0)] : null;
+      close();
+      if (r && r.s >= (opts.enterMin || 0)) opts.onPick(r.c); else if (opts.onMiss) opts.onMiss(input.value.trim(), items);
+    }
+  });
+  list.addEventListener("mousedown", e => {
+    const li = e.target.closest("li"); if (!li) return; e.preventDefault();
+    if (li.classList.contains("tws-empty")) { close(); if (opts.onMiss) opts.onMiss(input.value.trim(), []); return; }
+    const r = items[+li.dataset.i]; close(); opts.onPick(r.c);
+  });
+  input.addEventListener("blur", () => setTimeout(close, 120));
+}
+
+/* --- Ville de ramassage --- */
+let pendingOrigin = null;
+function renderOrigin(edit){
+  const o = state.origin;
+  $("tws-origin-view").hidden = !!(edit || !o);
+  $("tws-origin-form").hidden = !(edit || !o);
+  if (o && !edit) {
+    $("tws-o-name").textContent = o.city.label;
+    $("tws-o-cut").textContent = o.cutoff.replace(":", "h");
+    $("tws-o-days").innerHTML = daysHtml(o.city);
+    $("tws-o-days").title = "Passages : " + daysText(o.city);
+  } else {
+    pendingOrigin = o ? o.city : null;
+    $("tws-o-input").value = o ? o.city.label : "";
+    $("tws-o-cutoff").value = o ? o.cutoff : "";
+    $("tws-o-cancel").hidden = !o;
+    updateOriginHint();
+  }
+}
+function defaultCutoff(c){ return c.c || HUB_CUT[c.h] || CONFIG.cutoffParDefaut; }
+function updateOriginHint(){
+  const c = pendingOrigin;
+  $("tws-o-save").disabled = !c || !$("tws-o-cutoff").value;
+  $("tws-o-hint").textContent = c
+    ? `${c.label} — hub ${c.h}, passages ${daysText(c)}. Cut-off du plan : ${(c.c || HUB_CUT[c.h] || "non précisé").replace(":", "h")}.`
+    : "Colis créés avant l'heure de cut-off : ramassés le jour même (si c'est un jour de passage).";
+}
+combo($("tws-o-input"), $("tws-o-list"), { servedOnly: true, enterMin: 80, onPick: c => {
+  pendingOrigin = c; $("tws-o-input").value = c.label; $("tws-o-cutoff").value = defaultCutoff(c); updateOriginHint();
+}});
+$("tws-o-input").addEventListener("input", () => { pendingOrigin = null; updateOriginHint(); });
+$("tws-o-cutoff").addEventListener("input", updateOriginHint);
+$("tws-origin-form").addEventListener("submit", e => {
+  e.preventDefault(); if (!pendingOrigin || !$("tws-o-cutoff").value) return;
+  state.origin = { city: pendingOrigin, cutoff: $("tws-o-cutoff").value };
+  saveOrigin({ n: pendingOrigin.n, h: pendingOrigin.h, c: state.origin.cutoff });
+  renderOrigin(false); renderResult();
+});
+$("tws-o-edit").addEventListener("click", () => { renderOrigin(true); $("tws-o-input").focus(); });
+$("tws-o-cancel").addEventListener("click", () => renderOrigin(false));
+
+/* --- Destination --- */
+function pickDest(c){ state.dest = c; $("tws-q").value = c.label; renderResult(); journal(c); }
+combo($("tws-q"), $("tws-q-list"), { enterMin: 86, onPick: pickDest, onMiss: (text, items) => { state.dest = { missing: text, suggestions: items.filter(r => r.c.served) }; renderResult(); journal(state.dest); } });
+
+/* --- Journal d'utilisation anonyme (aucune donnée personnelle) --- */
+let lastLog = { k: "", t: 0 };
+function journal(d){
+  if (!CONFIG.journal || !d) return;
+  const o = state.origin;
+  const e = { ramassage: o ? o.city.n : null, hub_ramassage: o ? o.city.h : null };
+  if (d.missing !== undefined) { if (!d.missing) return; e.statut = "introuvable"; e.saisie = d.missing.slice(0, 60); }
+  else if (!d.served) { e.statut = "non_desservie"; e.destination = d.label; }
+  else {
+    e.statut = "desservie"; e.destination = d.n; e.hub_destination = d.h;
+    if (o) { const r = estimate(o.city, o.cutoff, d, new Date()); if (r) e.delai = r.calDays; }
+  }
+  const k = JSON.stringify(e), now = Date.now();
+  if (k === lastLog.k && now - lastLog.t < 60000) return;   // même recherche répétée dans la minute
+  lastLog = { k, t: now };
+  e.appareil = window.matchMedia && matchMedia("(max-width: 700px)").matches ? "m" : "d";
+  const body = JSON.stringify(e);
+  try {
+    if (!(navigator.sendBeacon && navigator.sendBeacon(CONFIG.journal, new Blob([body], { type: "text/plain" }))))
+      fetch(CONFIG.journal, { method: "POST", body, keepalive: true }).catch(() => {});
+  } catch (err) {}
+}
+
+function toLocalInput(d){ return ymd(d) + "T" + pad(d.getHours()) + ":" + pad(d.getMinutes()); }
+
+function renderResult(){
+  const box = $("tws-result"), d = state.dest;
+  if (!d) { box.innerHTML = ""; return; }
+
+  if (d.missing !== undefined || !d.served) {
+    const name = d.missing !== undefined ? d.missing : d.label;
+    let sugg = d.missing !== undefined ? d.suggestions : search(d.label, { servedOnly: true, min: 70, limit: 5 }).filter(r => r.s < 100);
+    box.innerHTML = `<div class="tws-card">
+      <span class="tws-verdict ko">${ICO.ko} Non desservie</span>
+      <h2>${esc(name)}${d.ar ? `<span class="tws-ar">${esc(d.ar)}</span>` : ""}</h2>
+      <p>${d.missing !== undefined ? "Aucune ville de ce nom ne figure dans" : "Cette localité ne figure pas dans"} le plan de livraison Tawssil${PLAN.applicable ? " applicable au " + new Date(PLAN.applicable + "T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"}) : ""}.${d.missing !== undefined ? " Vérifiez l'orthographe ou essayez le nom en arabe." : ""}</p>
+      ${sugg && sugg.length ? `<div class="tws-sec-t">Villes desservies au nom proche</div><div class="tws-chips">${sugg.map(r => `<button type="button" class="tws-chip" data-id="${r.c.id}">${esc(r.c.label)} · hub ${esc(r.c.h)}</button>`).join("")}</div>` : ""}
+    </div>`;
+    return;
+  }
+
+  const o = state.origin;
+  let est = "";
+  if (!o) {
+    est = `<div class="tws-cta">Indiquez votre <strong>ville de ramassage</strong> et votre <strong>heure de cut-off</strong> ci-dessus pour obtenir une date de livraison estimée. <button type="button" class="tws-link" data-act="origin">Renseigner</button></div>`;
+  } else {
+    const created = state.created || new Date();
+    const r = estimate(o.city, o.cutoff, d, created);
+    if (!r) {
+      est = `<div class="tws-note">${ICO.warn}<span>Aucun jour de ramassage trouvé pour ${esc(o.city.label)} dans les 90 prochains jours.</span></div>`;
+    } else {
+      const range = r.latest && ymd(r.latest) !== ymd(r.delivery);
+      const big = range
+        ? `<span class="tws-big-ico">${ICO.truck}</span><div class="tws-big-body"><small>Livraison estimée entre le</small><strong>${fmtLong(r.delivery)}<br>et le ${fmtLong(r.latest)}</strong><em>selon la semaine de passage (une fois tous les 15 jours)</em></div>`
+        : `<span class="tws-big-ico">${ICO.truck}</span><div class="tws-big-body"><small>Livraison estimée</small><strong>${fmtLong(r.delivery)}</strong><em>${r.calDays === 0 ? "aujourd'hui" : r.calDays === 1 ? "demain" : "dans " + r.calDays + " jours"}</em></div>`;
+      const steps = [
+        [`Création du colis — ${fmtShort(created)} à ${pad(created.getHours())}h${pad(created.getMinutes())}`,
+          r.afterCut ? `Après le cut-off de ${o.cutoff.replace(":", "h")} : ramassage au prochain jour de passage.` : `Avant le cut-off de ${o.cutoff.replace(":", "h")}.`],
+        [`Ramassage à ${esc(o.city.label)} — ${fmtShort(r.pickup)}`, o.city.d === "111111" ? "Passage quotidien (lundi au samedi)." : "Passages : " + daysText(o.city) + (o.city.q ? " (une fois tous les 15 jours)." : ".")]
+      ];
+      const C = CONFIG.hubCentral;
+      if (r.sameHub) steps.push([`Tri au hub ${esc(d.h)} — ${fmtShort(r.pickup)}`, "Origine et destination rattachées au même hub."]);
+      else if (r.direct != null) steps.push([`Tri au hub ${esc(o.city.h)} et départ vers le hub ${esc(d.h)} — ${fmtShort(r.pickup)}`, "Liaison directe entre les deux hubs."],
+                                            [`Arrivée au hub de rattachement ${esc(d.h)} — ${fmtShort(r.destHub)}`, ""]);
+      else {
+        if (o.city.h !== C) steps.push([`Tri au hub ${esc(o.city.h)} et départ vers le hub central — ${fmtShort(r.pickup)}`, "Expédition le soir même vers " + esc(C) + "."]);
+        steps.push([`Arrivée au hub central ${esc(C)} — ${fmtShort(r.central)}`, d.h === C ? "Hub de rattachement de la destination." : "Tri national et départ vers le hub de destination."]);
+        if (d.h !== C) steps.push([`Arrivée au hub de rattachement ${esc(d.h)} — ${fmtShort(r.destHub)}`, "Délai du plan depuis Casablanca : " + esc(HUB_LEAD[d.h] === 1 ? "J+1" : "J+" + HUB_LEAD[d.h]) + "."]);
+      }
+      steps.push(
+        [`Livraison à ${esc(d.label)} — ${fmtShort(r.delivery)}${range ? " ou " + fmtShort(r.latest) : ""}`, d.d === "111111" ? "Passage quotidien du livreur." : "Premier passage du livreur : " + daysText(d) + "."]
+      );
+      est = `<div class="tws-big">${big}</div>
+        <ol class="tws-steps">${steps.map(s => `<li><b>${s[0]}</b>${s[1] ? `<span>${s[1]}</span>` : ""}</li>`).join("")}</ol>
+        ${r.holidays.length ? `<div class="tws-note">${ICO.warn}<span>Jour${r.holidays.length > 1 ? "s" : ""} férié${r.holidays.length > 1 ? "s" : ""} pris en compte : ${r.holidays.map(fmtHol).join(" ; ")}.</span></div>` : ""}`;
+    }
+    est = `<div class="tws-created"><label for="tws-created">Colis créé le</label><input type="datetime-local" id="tws-created" value="${toLocalInput(state.created || new Date())}">${state.created ? `<button type="button" class="tws-link" data-act="now">Revenir à maintenant</button>` : ""}</div>` + est;
+  }
+
+  box.innerHTML = `<div class="tws-card">
+    <span class="tws-verdict ok">${ICO.ok} Desservie</span>
+    <h2>${esc(d.label)}${d.ar ? `<span class="tws-ar">${esc(d.ar)}</span>` : ""}</h2>
+    <div class="tws-meta">
+      <span class="tws-pill">Hub <strong>${esc(d.h)}</strong></span>
+      <span class="tws-pill">${typeLabel(d.t)}</span>
+      <span class="tws-pill">Délai Casablanca : <strong>${esc(d.s.replace(/\s*à\s*/," à "))}</strong></span>
+    </div>
+    <div class="tws-sec-t">Jours de passage</div>
+    <div class="tws-days">${daysHtml(d)}</div>
+    ${d.q ? `<div class="tws-note">${ICO.warn}<span>Passage une fois tous les 15 jours.</span></div>` : ""}
+    <div class="tws-est">${est}</div>
+  </div>`;
+}
+
+$("tws-result").addEventListener("click", e => {
+  const b = e.target.closest("[data-id],[data-act]"); if (!b) return;
+  if (b.dataset.id) pickDest(BY_ID[b.dataset.id]);
+  else if (b.dataset.act === "origin") { renderOrigin(true); $("tws-o-input").focus(); }
+  else if (b.dataset.act === "now") { state.created = null; renderResult(); }
+});
+$("tws-result").addEventListener("change", e => {
+  if (e.target.id !== "tws-created") return;
+  const v = e.target.value; state.created = v ? new Date(v) : null; renderResult();
+});
+
+/* --- Liste complète par hub --- */
+$("tws-count").textContent = CITIES.length;
+function renderAll(filter){
+  const f = (filter || "").trim();
+  const ids = f ? new Set(search(f, { servedOnly: true, min: 65, limit: 500 }).map(r => r.c.id)) : null;
+  const hubs = {};
+  CITIES.forEach(c => { if (!ids || ids.has(c.id)) (hubs[c.h] = hubs[c.h] || []).push(c); });
+  const names = Object.keys(hubs).sort((a, b) => a.localeCompare(b, "fr"));
+  $("tws-all-list").innerHTML = names.length ? names.map(h => `<div class="tws-hub"><h3>Hub ${esc(h)} <span class="tws-sum-count">${hubs[h].length}</span></h3><div class="tws-chips">${hubs[h].sort((a, b) => (a.t === "VP" ? -1 : 0) - (b.t === "VP" ? -1 : 0) || a.label.localeCompare(b.label, "fr")).map(c => `<button type="button" class="tws-chip${c.t === "VP" ? " tws-chip-vp" : ""}" data-id="${c.id}">${esc(c.label)}</button>`).join("")}</div></div>`).join("") : `<p class="tws-mut">Aucune ville ne correspond.</p>`;
+}
+$("tws-all").addEventListener("toggle", () => { if ($("tws-all").open && !$("tws-all-list").innerHTML) renderAll(""); });
+$("tws-filter").addEventListener("input", e => renderAll(e.target.value));
+$("tws-all-list").addEventListener("click", e => {
+  const b = e.target.closest("[data-id]"); if (!b) return;
+  pickDest(BY_ID[b.dataset.id]); $("tws-q").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+renderOrigin(false);
+
+/* Exposé pour les tests / l'intégration */
+window.TawssilPlan = { search, estimate, CITIES, prep, HUB_LEAD, CONFIG };
+})();
+</script>
+</body>
+</html>

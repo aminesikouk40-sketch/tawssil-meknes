@@ -1,0 +1,384 @@
+DELIVERY SLA TAWSSIL – Plan applicable au 01/12/2026,,,,,,,,,,
+,,,,,,,,,,
+VILLES,Assignment - HUB,Ville principale ou Regionale,Cut off de creation de colis,Delivery time from Casablanca,lundi,mardi,mercredi,jeudi,vendredi,samedi
+ERRACHIDIA,hub errachidia,VP,12H,J+2,✔,✔,✔,✔,✔,✔
+AOUFOUS,hub errachidia,VR,,J+2 jusqu'à J+4,,,✔,,✔,✔
+ERFOUD,hub errachidia,VR,,J+2 jusqu'à J+4,,,✔,,✔,✔
+RISSANI,hub errachidia,VR,,J+2 jusqu'à J+4,,,,,,✔
+MERZOGA,hub errachidia,VR,,J+2 jusqu'à J+4,,,,,,✔
+GOULMIMA,hub errachidia,VR,,J+2 jusqu'à J+4,,✔,,✔,,
+TINEJDAD,hub errachidia,VR,,J+2 jusqu'à J+4,,✔,,✔,,
+TINGHIR,hub errachidia,VR,,J+2 jusqu'à J+4,,✔,,✔,,
+RICHE,hub errachidia,VR,,J+2 jusqu'à J+4,✔,,,,,
+MARRAKECH,Hub Marrakech,VP,15H,J+1,✔,✔,✔,✔,✔,✔
+BENGUERIR,Hub Marrakech,VR,,J+1,✔,✔,✔,✔,✔,✔
+SIDI BOUATMAN,Hub Marrakech,VR,,J+1,✔,✔,✔,✔,✔,✔
+OUHAT SIDI BRAHIM,Hub Marrakech,VR,,J+1,✔,✔,✔,✔,✔,✔
+BELAAGUID,Hub Marrakech,VR,,J+1,✔,✔,✔,✔,✔,✔
+TAMLALT,Hub Marrakech,VR,,J+2 jusqu'à J+3,✔,,✔,,✔,
+LOUIDAN,Hub Marrakech,VR,,J+2 jusqu'à J+3,✔,,✔,,✔,
+OULAD HASSOUN,Hub Marrakech,VR,,J+2 jusqu'à J+3,✔,,✔,,✔,
+HAD RAS EL AIN,Hub Marrakech,VR,,J+2 jusqu'à J+3,✔,,✔,,✔,
+TAHNAOUT,Hub Marrakech,VR,,J+2 jusqu'à J+3,,✔,,✔,,✔
+OURIKA / RTE OURIKA,Hub Marrakech,VR,,J+1,✔,✔,✔,✔,✔,✔
+AIT OURIR,Hub Marrakech,VR,,J+1,✔,✔,✔,✔,✔,✔
+CHWITAR,Hub Marrakech,VR,,J+1,✔,✔,✔,✔,✔,✔
+LOUDAYA,Hub Marrakech,VR,,J+1,✔,✔,✔,✔,✔,✔
+MEJJAT,Hub Marrakech,VR,,J+1,✔,✔,✔,✔,✔,✔
+MZOUDA,Hub Marrakech,VR,,J+1,✔,✔,✔,✔,✔,✔
+MZOUDIA,Hub Marrakech,VR,,J+1,✔,✔,✔,✔,✔,✔
+CHICHAOUA,Hub Marrakech,VR,,J+2 jusqu'à J+3,✔,✔,,✔,✔,
+FROUGA,Hub Marrakech,VR,,J+1,✔,✔,✔,✔,✔,✔
+IMINTANOUT,Hub Marrakech,VR,,J+1,✔,✔,✔,✔,✔,✔
+TAMSLOUHT,Hub Marrakech,VR,,J+2 jusqu'à J+3,✔,,,✔,,
+NAKHIL,Hub Marrakech,VR,,J+1,✔,✔,✔,✔,✔,✔
+TAMNSOURT,Hub Marrakech,VR,,J+1,✔,✔,✔,✔,✔,✔
+OUARZAZATE,Hub Ouarzazate,VP,12H,J+1,✔,✔,✔,✔,✔,✔
+TARMIGT,Hub Ouarzazate,VR,,J+1,✔,✔,✔,✔,✔,✔
+IDELSANE,Hub Ouarzazate,VR,,J+2 jusqu'à J+4,,✔,,,✔,
+SKOURA,Hub Ouarzazate,VR,,J+2 jusqu'à J+4,,✔,,,✔,
+AIT SEDRATE,Hub Ouarzazate,VR,,J+2 jusqu'à J+4,,✔,,,✔,
+KELAAT MGOUNA,Hub Ouarzazate,VR,,J+2 jusqu'à J+4,,✔,,,✔,
+SOUK KHEMIS DADES,Hub Ouarzazate,VR,,J+2 jusqu'à J+4,,✔,,,,
+BOUMALNE DADES,Hub Ouarzazate,VR,,J+2 jusqu'à J+4,,✔,,,,
+AGDEZ,Hub Ouarzazate,VR,,J+2 jusqu'à J+4,✔,,,✔,,
+TANSIKHT,Hub Ouarzazate,VR,,J+2 jusqu'à J+4,✔,,,✔,,
+TINZOULINE,Hub Ouarzazate,VR,,J+2 jusqu'à J+4,✔,,,✔,,
+ZAGORA,Hub Ouarzazate,VR,,J+2 jusqu'à J+4,✔,,,✔,,
+TIMDELINE,Hub Ouarzazate,VR,,J+6,,,,,,✔
+IGHREM NOUGDAL,Hub Ouarzazate,VR,,J+6,,,,,,✔
+AGOUIM,Hub Ouarzazate,VR,,J+6,,,,,,✔
+AMERZGANE,Hub Ouarzazate,VR,,J+6,,,,,,✔
+ELJADIDA,Hub Eljadida,VP,16H,J+1,✔,✔,✔,✔,✔,✔
+MOULAY ABDELAH AMGHAR,Hub Eljadida,VR,,J+4,,✔,,✔,,
+SIDI BOUZID,Hub Eljadida,VR,,J+4,,✔,,✔,,
+JORF SFAR,Hub Eljadida,VR,,J+4,,,✔,,,✔
+SIDI ABED,Hub Eljadida,VR,,J+4,,,✔,,,✔
+HAD OLD FRAJ,Hub Eljadida,VR,,J+4,✔,,,✔,,
+OLD GHANAM,Hub Eljadida,VR,,J+4,,,✔,,,✔
+CHTOUKA,Hub Eljadida,VR,,J+15,,,,unefois dans 15 JOURS,,
+AZEMOUR,Hub Eljadida,VR,,J+2,✔,,✔,,✔,
+SIDI BANOUR,Hub Eljadida,VR,,J+3,,✔,,✔,,✔
+ZAOUIAT SIDI SMAIL,Hub Eljadida,VR,,J+3,,✔,,✔,,
+OUALIDIA,Hub Eljadida,VR,,J+3,,✔,,✔,,
+ZEMAMRA,Hub Eljadida,VR,,J+3,,✔,,✔,,
+TEMARA,Hub Temara,VP,15H,J+1,✔,✔,✔,✔,✔,✔
+AIN AATIQ,Hub Temara,VR,,J+1,✔,✔,✔,✔,✔,✔
+SEKHIRAT,Hub Temara,VR,,J+2,✔,,✔,,✔,
+TAMESNA,Hub Temara,VR,,J+1,✔,✔,✔,✔,✔,✔
+SIDI YAHYA ZAER,Hub Temara,VR,,J+2,✔,✔,✔,✔,✔,✔
+AIN AOUDA,Hub Temara,VR,,J+2,,✔,,✔,,✔
+MERS EL KHEIR,Hub Temara,VR,,J+1,✔,✔,✔,✔,✔,✔
+BASSATIN EL MENZEH,Hub Temara,VR,,J+2,,✔,,✔,,✔
+HARHOURA,Hub Temara,VR,,J+1,✔,✔,✔,✔,✔,✔
+SABAH,Hub Temara,VR,,J+3,✔,,,,✔,
+MASSIRA 1/2,Hub Temara,VR,,J+1,✔,✔,✔,✔,✔,✔
+WIFAQ,Hub Temara,VR,,J+1,✔,✔,✔,✔,✔,✔
+GUICH OUDAYA,Hub Temara,VR,,J+1,✔,✔,✔,✔,✔,✔
+plage skhirat ,Hub Temara,VR,,J+3,✔,,,,✔,✔
+SKIKINA,Hub Temara,VR,,J+1,✔,✔,✔,✔,✔,✔
+SIDI ABAD,Hub Temara,VR,,J+2,✔,,✔,,✔,
+ROMMANI,Hub Temara,VR,,unefois dans 15 JOURS,,,,,,✔
+SEBT EL MARCHOUCH,Hub Temara,VR,,unefois dans 15 JOURS,,,,,,✔
+HAD LABRACHOUA,Hub Temara,VR,,unefois dans 15 JOURS,,,,,,✔
+GUELMIM,Hub Guelmim,VP,12H,J+1,✔,✔,✔,✔,✔,✔
+BOIZAKARNE,Hub Guelmim,VR,,J+6,,,,,,✔
+TOUTLINE,Hub Guelmim,VR,,J+6,,✔,,,,
+TAGANT,Hub Guelmim,VR,,J+6,,,,,,✔
+IMI NFAST,Hub Guelmim,VR,,J+6,,✔,,,,
+TANTAN,Hub Tantan,VP,12H,J+1,✔,✔,✔,✔,✔,✔
+KENITRA,Hub Kenitra,VP,15H,J+1,✔,✔,✔,✔,✔,✔
+ALLIANCES,Hub Kenitra,VR,,J+1,✔,✔,✔,✔,✔,✔
+SIDI TAIBI,Hub Kenitra,VR,,J+6,,,,,,✔
+MEHDIA,Hub Kenitra,VR,,J+6,,,,,,✔
+SIDI ALLAL TAZI,Hub Kenitra,VR,,J+2,✔,,✔,,✔,
+DAR GUEDDARI,Hub Kenitra,VR,,J+2,✔,,✔,,✔,
+SIDI YAHYA,Hub Kenitra,VR,,J+2,✔,,✔,,✔,
+OULED BOURAHMA,Hub Kenitra,VR,,J+2,✔,,✔,,✔,
+NKHAKHSA,Hub Kenitra,VR,,J+2,✔,,✔,,✔,
+SIDI SLIMANE,Hub Meknes,VR,,J+1,✔,✔,✔,✔,✔,✔
+SIDI KACEM,Hub Meknes,VR,,J+1,✔,✔,✔,✔,✔,✔
+AIN KARMA,Hub Meknes,VR,,J+1,,✔,✔,,✔,✔
+MOULAY DRISS ZERHOUN,Hub Meknes,VR,,J+4,✔,,,✔,,
+ZAOUIA SIDI KACEM,Hub Meknes,VR,,J+1,✔,✔,✔,✔,✔,✔
+OUAZZANE,Hub Ouazzane,VP,14H,J+1,✔,✔,✔,✔,✔,✔
+JORF MALHA,Hub Ouazzane,VR,,J+1,✔,✔,✔,✔,✔,✔
+SALE,Hub Sale,VP,15H,J+1,✔,✔,✔,✔,✔,✔
+SALA AL JADIDA,Hub Sale,VR,,J+1,✔,✔,✔,✔,✔,✔
+BOULKNADEL,Hub Sale,VR,,J+6,,,,,,✔
+FES,Hub Fes,VP,15H,J+1,✔,✔,✔,✔,✔,✔
+SEFROU,Hub Fes,VR,,J+2,,✔,,✔,,✔
+BHALIL,Hub Fes,VR,,J+2,,✔,,✔,,✔
+AIN TAOUJTAT,Hub Fes,VR,,J+2,✔,,✔,,✔,
+OULED TAIBE,Hub Fes,VR,,J+1,✔,✔,✔,✔,✔,✔
+NADOR,Hub Nador,VP,15H,J+2,✔,✔,✔,✔,✔,✔
+SELOUANE,Hub Nador,VR,,J+2,✔,✔,✔,✔,✔,✔
+AL AROUI,Hub Nador,VR,,J+2,✔,✔,✔,✔,✔,✔
+BNI ANSAR,Hub Nador,VR,,J+2 jusqu'à J+4,,✔,,✔,,✔
+FARKHANA,Hub Nador,VR,,J+2 jusqu'à J+4,,✔,,✔,,✔
+ZGHANGHAN,Hub Nador,VR,,J+2 jusqu'à J+4,,✔,,✔,,✔
+DRIOUCH,Hub Nador,VR,,J+2,✔,✔,✔,✔,✔,✔
+MIDAR,Hub Nador,VR,,J+2,,✔,,✔,,✔
+TIZTOUTINE,Hub Nador,VR,,J+2,✔,✔,✔,✔,✔,✔
+HOCEIMA,Hub Hoceima,VP,14H,J+2,✔,✔,✔,✔,✔,✔
+AJDIR,Hub Hoceima,VR,,J+2,✔,✔,✔,✔,✔,✔
+BOUKIDAN,Hub Hoceima,VR,,J+2,✔,✔,✔,✔,✔,✔
+BNI BOUAYACH,Hub Hoceima,VR,,J+2,✔,✔,✔,✔,✔,✔
+IMZOUREN,Hub Hoceima,VR,,J+2,✔,✔,✔,✔,✔,✔
+TALA YOUSSEF,Hub Hoceima,VR,,J+2 jusqu'à J+4,✔,,,✔,,
+IZEMMOUREN,Hub Hoceima,VR,,J+2 jusqu'à J+4,✔,,,✔,,
+AIT KAMRA,Hub Hoceima,VR,,J+2 jusqu'à J+4,✔,,,✔,,
+ROUADI,Hub Hoceima,VR,,J+6,,,,✔,,
+BNI BOUFRAH,Hub Hoceima,VR,,J+6,,,,✔,,
+TARGUIST,Hub Hoceima,VR,,J+2 jusqu'à J+4,✔,,,✔,,
+BNI HADIFA,Hub Hoceima,VR,,J+2 jusqu'à J+4,✔,,,✔,,
+BNI ABDELLAH,Hub Hoceima,VR,,J+2 jusqu'à J+4,✔,,,✔,,
+TAMSAMAN,Hub Hoceima,VR,,J+6,,✔,,,,
+BOUDINAR,Hub Hoceima,VR,,J+6,,✔,,,,
+OULAD AMGHAR,Hub Hoceima,VR,,J+6,,✔,,,,
+OUJDA,Hub Oujda,VP,15H,J+1,✔,✔,✔,✔,✔,✔
+BNIDRAR,Hub Oujda,VR,,J+1,✔,✔,✔,✔,✔,✔
+AHFIR,Hub Oujda,VR,,J+1,✔,✔,✔,✔,✔,✔
+AKLIM,Hub Oujda,VR,,J+2 jusqu'à J+4,,✔,,✔,,✔
+SAIDIA,Hub Oujda,VR,,J+2 jusqu'à J+4,,✔,,,✔,
+BERKANE,Hub Oujda,VR,,J+1,✔,✔,✔,✔,✔,✔
+REGAGADA,Hub Oujda,VR,,J+1,✔,✔,✔,✔,✔,✔
+TAOURIRT,Hub Oujda,VR,,J+1,✔,✔,✔,✔,✔,✔
+LAAYOUNE CHARKIA,Hub Oujda,VR,,J+6,,,✔,,,✔
+JRADA,Hub Oujda,VR,,J+6,,,✔,,,✔
+NAIIMA,Hub Oujda,VR,,J+6,,,✔,,,✔
+DAKHLA,Hub Dakhla,VP,14H,J+3 jusqu'à J+5,✔,✔,✔,✔,✔,✔
+RABAT,Hub Sale,VP,,J+1,✔,✔,✔,✔,✔,✔
+TAROUDANTE,Hub Taroudant,VP,15H,J+1,✔,✔,✔,✔,✔,✔
+AGAFAY,Hub Taroudant,VR,,J+2 jusqu'à J+4,,✔,,,,✔
+AIN IMDIWR,Hub Taroudant,VR,,J+2 jusqu'à J+4,,✔,,,,✔
+OULAD DAHOU,Hub Taroudant,VR,,J+2 jusqu'à J+4,,✔,,,,✔
+CHRARDA,Hub Taroudant,VR,,J+2 jusqu'à J+4,,✔,,,,✔
+CHLIOUAT,Hub Taroudant,VR,,J+2 jusqu'à J+4,,✔,,,,✔
+AIT IAAZA,Hub Taroudant,VR,,J+2 jusqu'à J+4,✔,,✔,,✔,
+SEBT EL GUERDANE,Hub Taroudant,VR,,J+2 jusqu'à J+4,,✔,,✔,,✔
+OULED TEIMA,Hub Taroudant,VR,,J+2 jusqu'à J+4,✔,✔,✔,✔,✔,✔
+AGADIR,Hub Agadir,VP,12H,J+1,✔,✔,✔,✔,✔,✔
+INEZGANE,Hub Agadir,VR,,J+1,✔,✔,✔,✔,✔,✔
+DCHEIRA,Hub Agadir,VR,,J+1,✔,✔,✔,✔,✔,✔
+AIT MELLOUL,Hub Agadir,VR,,J+1,✔,✔,✔,✔,✔,✔
+ANZA,Hub Agadir,VR,,J+2 jusqu'à J+3,✔,,✔,,✔,
+TAMRAGHT,Hub Agadir,VR,,J+2 jusqu'à J+3,✔,,✔,,✔,
+AOURIR,Hub Agadir,VR,,J+2 jusqu'à J+3,✔,,✔,,✔,
+TAGHAZAOUT,Hub Agadir,VR,,J+2 jusqu'à J+3,✔,,✔,,✔,
+SIDI BIBI,Hub Agadir,VR,,J+2 jusqu'à J+3,✔,✔,✔,✔,✔,✔
+AIT AMIRA,Hub Agadir,VR,,J+2 jusqu'à J+3,✔,✔,✔,✔,✔,✔
+BIOUGRA,Hub Agadir,VR,,J+2 jusqu'à J+3,✔,✔,✔,✔,✔,✔
+TIN MANSOUR,Hub Agadir,VR,,J+2 jusqu'à J+3,✔,,✔,,✔,
+BELFAA,Hub Agadir,VR,,J+2 jusqu'à J+3,✔,,✔,,✔,
+LEQLIAA,Hub Agadir,VR,,J+2 jusqu'à J+3,,✔,,✔,,✔
+AZROU,Hub Agadir,VR,,J+2 jusqu'à J+3,,✔,,✔,,✔
+TEMSIA,Hub Agadir,VR,,J+2 jusqu'à J+3,,✔,,✔,,✔
+DRARGA,Hub Agadir,VR,,J+2 jusqu'à J+3,,✔,,✔,,✔
+TIZNIT,Hub Tiznit,VP,15H,J+1,✔,✔,✔,✔,✔,✔
+MASSA,Hub Tiznit,VR,,J+6,,,,,,✔
+AGLOU,Hub Tiznit,VR,,J+2,✔,,✔,,✔,
+JAMAA IDAOUSSEMLAL,Hub Tiznit,VR,,J+3,,,✔,,,✔
+TIGHMI,Hub Tiznit,VR,,J+3,,,✔,,,✔
+OULED JERRAR,Hub Tiznit,VR,,J+2,,✔,,✔,,✔
+MIRLEFT,Hub Tiznit,VR,,J+4,✔,,,,✔,
+SIDI IFNI,Hub Tiznit,VR,,J+4,✔,,,,✔,
+LAKHSAS,Hub Tiznit,VR,,J+5,✔,,,,,✔
+TAFRAOUTE,Hub Tiznit,VR,,J+6,,,✔,,,
+SAFI,Hub Safi,VP,15H,J+1,✔,✔,✔,✔,✔,✔
+YOUSOUFIA,Hub Safi,VR,,J+2 jusqu'à J+3,✔,,,✔,,
+ECHEMMAIA,Hub Safi,VR,,J+2 jusqu'à J+3,✔,,,✔,,
+SEBT GZOULA,Hub Safi,VR,,J+2 jusqu'à J+3,,,,,✔,
+SOUIRIA,Hub Safi,VR,,J+15,Une fois par quinzaine,,,,,
+EL BADOUZA,Hub Safi,VR,,J+6,,,✔,,,
+BOUGUEDRA,Hub Safi,VR,,J+2 jusqu'à J+3,✔,,,✔,,
+DAR SI ISSA,Hub Safi,VR,,J+2 jusqu'à J+3,,,✔,,,
+JAMAA SHAIM,Hub Safi,VR,,J+2 jusqu'à J+3,✔,,,✔,,
+HAD HRARA,Hub Safi,VR,,J+2 jusqu'à J+3,,,✔,,,
+ESSAOUIRA,Hub Essaouira,VP,15H,J+1,✔,✔,✔,✔,✔,✔
+OUNAGHA,Hub Essaouira,VR,,J+3,,✔,,,✔,
+TLAT EL HENCHANE,Hub Essaouira,VR,,J+3,,✔,,,✔,
+BIRKOUATE,Hub Essaouira,VR,,J+3,,✔,,,✔,
+COMMUNIE MEJJI,Hub Essaouira,VR,,J+2,✔,,✔,,✔,
+TALMEST,Hub Essaouira,VR,,J+4,,✔,,,✔,
+HAD DRAA,Hub Essaouira,VR,,J+4,,✔,,,✔,
+TAFETACHTE,Hub Essaouira,VR,,J+4,,✔,,,✔,
+SIDI EL MOKHTAR,Hub Essaouira,VR,,J+4,✔,,,✔,,
+EL GHAZOUA,Hub Essaouira,VR,,J+6,,,✔,,,✔
+SMIMOU,Hub Essaouira,VR,,J+6,,,,,,✔
+TMANAR,Hub Essaouira,VR,,J+6,,,,,,✔
+MEKNES,Hub Meknes,VP,15H,J+1,✔,✔,✔,✔,✔,✔
+OUISLANE,Hub Meknes,VR,,J+1,✔,✔,✔,✔,✔,✔
+EL HAJEB,Hub Meknes,VR,,J+1,✔,✔,✔,✔,✔,✔
+AZROU,Hub Meknes,VR,,J+1,✔,✔,✔,✔,✔,✔
+IFRANE,Hub Meknes,VR,,J+1,✔,✔,,✔,,✔
+BOUFEKRAN,Hub Meknes,VR,,J+1,✔,✔,✔,✔,✔,✔
+RASS JERRY,Hub Meknes,VR,,J+6,,,,✔,,
+SEBT HAJHOUJ,Hub Meknes,VR,,J+6,,,,✔,,
+AGOURAY,Hub Meknes,VR,,J+6,,,,✔,,
+EL HAJ KADOUR,Hub Meknes,VR,,J+6,,,,✔,,
+BOUDERBALA,Hub Meknes,VR,,J+6,,,,✔,,
+SBAA AYOUN,Hub Meknes,VR,,J+3 jusqu'à J+4,,✔,,,,✔
+OUED JDIDA,Hub Meknes,VR,,J+3 jusqu'à J+4,,✔,,,,✔
+DKHISSA,Hub Meknes,VR,,J+1,✔,✔,✔,✔,✔,✔
+SIDI AADI,Hub Meknes,VR,,J+6,,,,,✔,
+AIN LOUHE,Hub Meknes,VR,,J+6,,,,,✔,
+AMGHASSE,Hub Meknes,VR,,J+6,,,,,✔,
+TIGHZA,Hub Meknes,VR,,J+6,,,,,✔,
+MRIRT,Hub Meknes,VR,,J+6,,,,,✔,
+TANGER,Hub Tanger,VP,13H,J+1,✔,✔,✔,✔,✔,✔
+VILLE IBN BATOUTA,Hub Tanger,VR,,j+2,✔,✔,✔,✔,✔,✔
+GZENAYA,Hub Tanger,VR,,j+2,✔,✔,✔,✔,✔,✔
+BADRIOUIN,Hub Tanger,VR,,j+2,✔,✔,✔,✔,✔,✔
+ASSILAH,Hub Tanger,VR,,j+2,✔,✔,,✔,✔,
+SOUQ KHMISS SAHEL,Hub Tanger,VR,,j+2,✔,✔,✔,✔,✔,✔
+LARACHE,Hub Tanger,VR,,j+2,✔,✔,✔,✔,✔,✔
+EL AOUAMRA,Hub Tanger,VR,,j+2,✔,,✔,✔,,✔
+KSAR EL KBIR,Hub Tanger,VR,,j+2,✔,,✔,✔,,✔
+KSAR EL SGHIR,Hub Tanger,VR,,j+6,,,,,,✔
+FERSSIOUA,Hub Tanger,VR,,j+6,,,,,,✔
+OUEDALLYEN,Hub Tanger,VR,,j+6,,,,,,✔
+SIDI QANQOUCH,Hub Tanger,VR,,j+6,,,,,,✔
+TETOUAN,Hub Tetouane,VP,13H,J+1,✔,✔,✔,✔,✔,✔
+MARTIL,Hub Tetouane,VR,,j+2,✔,✔,✔,✔,✔,✔
+FNIDEQ,Hub Tetouane,VR,,j+2,✔,✔,✔,✔,✔,✔
+MEDIQ,Hub Tetouane,VR,,j+2,✔,✔,✔,✔,✔,✔
+MARINA SMIR,Hub Tetouane,VR,,j+2,✔,✔,✔,✔,✔,✔
+KABILA,Hub Tetouane,VR,,j+2,✔,✔,✔,✔,✔,✔
+CAPO NEGRO,Hub Tetouane,VR,,j+2,✔,✔,✔,✔,✔,✔
+AZLA,Hub Tetouane,VR,,j+6,,,,,,✔
+AMSA,Hub Tetouane,VR,,j+6,,,,,,✔
+OUED LAOU,Hub Tetouane,VR,,j+6,,,,,,✔
+BAB TAZZA,Hub Tetouane,VR,,j+6,,,✔,,,
+CHEFCHAOUEN,Hub Tetouane,VR,,j+3,,,✔,,,✔
+BNI HASSAN,Hub Tetouane,VR,,j+3,,,✔,,,✔
+BENKARICHE,Hub Tetouane,VR,,j+3,,,✔,,,✔
+BAB BERED,Hub Tetouane,VR,,j+6,,,✔,,,
+BENI MELLAL,Hub Beni Mellal,VP,15h,J+1,✔,✔,✔,✔,✔,✔
+KALAAT SRAGHNA,Hub Beni Mellal,VR,,J+1,✔,✔,✔,✔,✔,✔
+ATAOUIA,Hub Beni Mellal,VR,,J+2,,✔,,✔,,✔
+OULED ZMAM,Hub Beni Mellal,VR,,J+1,✔,✔,✔,✔,✔,✔
+SIDI JABER,Hub Beni Mellal,VR,,J+1,✔,✔,✔,,✔,✔
+OULED ALI,Hub Beni Mellal,VR,,J+6,,,,✔,,
+MGHILA,Hub Beni Mellal,VR,,J+1,✔,✔,✔,✔,✔,✔
+HAD LBRADIA,Hub Beni Mellal,VR,,J+1,✔,✔,✔,✔,✔,✔
+FKIH BEN SALAH,Hub Beni Mellal,VR,,J+1,✔,✔,✔,✔,✔,✔
+OULED MBAREK,Hub Beni Mellal,VR,,J+1,✔,✔,✔,✔,✔,✔
+OULED MOUSSA,Hub Beni Mellal,VR,,J+1,✔,✔,✔,✔,✔,✔
+AFOURAR,Hub Beni Mellal,VR,,J+1,,✔,✔,✔,,✔
+DAOUAR SAHRIJ,Hub Beni Mellal,VR,,J+2 jusqu'à J+3,,✔,,✔,,✔
+SOUK SEBT OULAD NEMA,Hub Beni Mellal,VR,,J+1,✔,✔,✔,✔,✔,✔
+OUARGUI,Hub Beni Mellal,VR,,J+2 jusqu'à J+3,,✔,,✔,,✔
+OULED AYAD,Hub Beni Mellal,VR,,J+2 jusqu'à J+3,✔,,✔,,✔,
+OULED LAABID,Hub Beni Mellal,VR,,J+1,✔,✔,✔,✔,✔,✔
+IMLIL (DEMNATE),Hub Beni Mellal,VR,,J+2 jusqu'à J+3,,✔,,✔,,✔
+OULED KLIBE,Hub Beni Mellal,VR,,J+1,✔,✔,✔,✔,✔,✔
+BOUKAROUANE,Hub Beni Mellal,VR,,J+1,✔,✔,✔,✔,✔,✔
+FOUM JAMAA,Hub Beni Mellal,VR,,J+2,✔,,✔,,✔,
+DEMNAT,Hub Beni Mellal,VR,,J+2,,✔,,✔,,✔
+TASSAOUT,Hub Beni Mellal,VR,,J+1,✔,✔,✔,✔,✔,✔
+DAR CHAMS,Hub Beni Mellal,VR,,J+1,✔,✔,✔,✔,✔,
+ADOUZ,Hub Beni Mellal,VR,,J+4,,,✔,,,✔
+FOUM ANSER,Hub Beni Mellal,VR,,J+4,,,✔,,,✔
+AZILAL,Hub Beni Mellal,VR,,J+2 jusqu'à J+3,✔,✔,✔,,✔,
+TANANT,Hub Beni Mellal,VR,,J+2 jusqu'à J+3,✔,✔,✔,,✔,
+FOUMOUDI,Hub Beni Mellal,VR,,J+2 jusqu'à J+3,✔,,✔,,✔,
+TIMOULILT,Hub Beni Mellal,VR,,J+4,✔,,,,✔,
+OUAOUIZEGHT,Hub Beni Mellal,VR,,J+4,✔,,,,✔,
+OULAD MRAH,Hub Beni Mellal,VR,,J+1,✔,✔,✔,✔,✔,✔
+BIN LWIDAN,Hub Beni Mellal,VR,,J+2 jusqu'à J+3,✔,,,,✔,
+OULAD ZIDOUH,Hub Beni Mellal,VR,,J+2 jusqu'à J+3,✔,,✔,,✔,
+OULAD YAICHE,Hub Beni Mellal,VR,,J+1,✔,✔,✔,✔,✔,✔
+LAKRAZA,Hub Beni Mellal,VR,,J+6,,,,,,✔
+OULED YOUSSEF,Hub Beni Mellal,VR,,J+6,,,,✔,,
+OLD SAID LOUED,Hub Beni Mellal,VR,,J+6,,,,✔,,
+AIT ATTAB,Hub Beni Mellal,VR,,J+15,,,UNE FOIS DANS 15 JOURS,,,
+BNI AAYAT,Hub Beni Mellal,VR,,J+4,,,✔,,,✔
+BZOU,Hub Beni Mellal,VR,,J+6,,,,✔,,
+BAZAZA,Hub Beni Mellal,VR,,J+6,,,,✔,,
+DOUAR LAKRAKEB,Hub Beni Mellal,VR,,J+6,,,,✔,,
+TANOUGHA,Hub Beni Mellal,VR,,J+4,,,✔,,,✔
+IGHRAM LAALAM,Hub Beni Mellal,VR,,J+1,✔,✔,✔,✔,✔,✔
+KASBAT TADLA,Hub Beni Mellal,VR,,J+1,✔,✔,✔,✔,✔,✔
+ZAOUIAT CHEIKH,Hub Beni Mellal,VR,,J+1,✔,✔,✔,✔,✔,✔
+AIT MAJDAN,Hub Beni Mellal,VR,,J+1,,✔,,✔,,✔
+LAKSIBA,Hub Beni Mellal,VR,,J+1,✔,✔,✔,✔,✔,✔
+AIT ISHAK,Hub Beni Mellal,VR,,J+3,,✔,,,✔,
+FARYATA,Hub Beni Mellal,VR,,J+6,,,✔,,,✔
+OUAOUMANA,Hub Beni Mellal,VR,,J+1,✔,✔,✔,✔,✔,✔
+TIGHASALIN,Hub Beni Mellal,VR,,J+1,✔,✔,✔,✔,✔,✔
+TAGZIRT,Hub Beni Mellal,VR,,J+3,,,✔,,,✔
+KHENIFRA,Hub Beni Mellal,VR,,J+1,✔,✔,✔,✔,✔,✔
+KHOURIBGA,Hub Khouribga,VP,15H,J+1,✔,✔,✔,✔,✔,✔
+OUED ZEM,Hub Khouribga,VR,,J+3,✔,,✔,✔,,✔
+BEJAAD,Hub Khouribga,VR,,J+3,✔,,✔,✔,,✔
+TACHRAFAT,Hub Khouribga,VR,,J+3,✔,,✔,✔,,✔
+BIR MEZOUI,Hub Khouribga,VR,,J+3,✔,,✔,✔,,✔
+EL GOUFAF,Hub Khouribga,VR,,J+6,,,✔,,,
+BOUJNIBA,Hub Khouribga,VR,,J+3,✔,,,✔,,
+BOULANOUAR,Hub Khouribga,VR,,J+3,✔,,,✔,,
+HATTANE,Hub Khouribga,VR,,J+3,✔,,,✔,,
+EL GARA,Hub Khouribga,VR,,J+3,,✔,,,✔,
+NKHAILA,Hub Khouribga,VR,,J+3,,✔,,,✔,
+TLAT LOULED,Hub Khouribga,VR,,J+3,,✔,,,✔,
+SIDI DAHBI,Hub Khouribga,VR,,J+3,,✔,,,✔,
+BEN HMED,Hub Khouribga,VR,,J+3,,✔,,,✔,
+SIDI ABDELKRIM,Hub Khouribga,VR,,J+3,,✔,,,✔,
+SIDI HAJJAJ,Hub Khouribga,VR,,J+3,,✔,,,✔,
+LAAYOUNE PORT,hub laayoune,VR,,J+2,✔,✔,,✔,,✔
+FOUM EL OUAD,hub laayoune,VR,,J+2,✔,✔,,✔,,✔
+LAAYOUNE,hub laayoune,VP,15H,J+2,✔,✔,✔,✔,✔,✔
+SETTAT,Hub Settat,VP,15H,J+1,✔,✔,✔,✔,✔,✔
+GUISSER,Hub Settat,VR,,J+1,✔,,,,,
+BNI KHLOUG,Hub Settat,VR,,J+6,✔,,,,,
+OULED SGHIER,Hub Settat,VR,,J+6,✔,,,,,
+KASBA,Hub Settat,VR,,J+6,,,,,,✔
+EL BROUJ,Hub Settat,VR,,J+6,✔,,,,,
+BERRECHID,Hub Settat,VR,,J+1,✔,✔,✔,✔,✔,✔
+DEROUA,Hub Settat,VR,,J+1,✔,✔,✔,✔,✔,✔
+NOUACEUR,Hub Settat,VR,,J+1,✔,✔,✔,✔,✔,✔
+BIR JDID,Hub Settat,VR,,J+2,✔,,✔,,✔,
+HAD SOUALEM,Hub Settat,VR,,J+2,✔,,✔,,✔,
+MOHAMMEDIA,Hub Casablanca,VR,,J+1,✔,✔,✔,✔,✔,✔
+AIN HAROUDA,Hub Casablanca,VR,,J+2,✔,,✔,,✔,
+CHALALAT,Hub Casablanca,VR,,J+2,✔,,✔,,✔,
+BNI KHLAF,Hub Casablanca,VR,,J+1,✔,✔,✔,✔,✔,✔
+FEDALA,Hub Casablanca,VR,,J+6,,,,,,✔
+BOUZNIKA,Hub Casablanca,VR,,J+2,,✔,,✔,,✔
+BEN SLIMAN,Hub Casablanca,VR,,J+2,✔,,✔,,✔,
+MANSOURIA,Hub Casablanca,VR,,J+1,✔,✔,✔,✔,✔,✔
+CASABLANCA,Hub Casablanca,VP,17h,J+1,✔,✔,✔,✔,✔,✔
+BOUSKOURA,Hub Casablanca,VR,,J+1,✔,✔,✔,✔,✔,✔
+MEDIOUNA,Hub Casablanca,VR,,J+1,✔,✔,✔,✔,✔,✔
+TAMARIS,Hub Casablanca,VR,,J+1,✔,✔,✔,✔,✔,✔
+LEMKANSSA,Hub Casablanca,VR,,J+6,,,,,,✔
+TIT MELIL,Hub Casablanca,VR,,J+1,✔,✔,✔,✔,✔,✔
+DAR BOUAZZA,Hub Casablanca,VR,,J+1,✔,✔,✔,✔,✔,✔
+SIDI RAHAL,Hub Casablanca,VR,,J+1,✔,✔,✔,✔,✔,✔
+TAZA,Hub Taza,VP,13H,J+2,,✔,✔,,✔,✔
+TADDART,Hub Taza,VR,,J+3,✔,,,✔,,
+GHYATA,Hub Taza,VR,,J+3,✔,,,✔,,
+GUERCIF,Hub Taza,VR,,J+3,✔,,,✔,,
+BAB MARZZOUGA,Hub Taza,VR,,J+6,,,,,,✔
+DOUAR ZRIREB,Hub Taza,VR,,J+6,,,,,,✔
+GHIATA LGHARBYA,Hub Taza,VR,,J+6,,,,,,✔
+OUED AMLIL,Hub Taza,VR,,J+6,,,,,,✔
+AIN DFALI,Hub Ouazzane,VR,,J+1,✔,✔,✔,✔,✔,✔
+OUED DHAICH,Hub Ouazzane,VR,,J+3,✔,,✔,,,✔
+MACHRA BELKSSIRI,Hub Ouazzane,VR,,J+3,✔,,✔,,,✔
+SOUK LARBAA DU GHARB,Hub Ouazzane,VR,,J+3,✔,,✔,,,✔
+MASMOUDA,Hub Ouazzane,VR,,J+3,✔,,✔,,,✔
+DAR OUM SOULTANE,Hub Meknes,VR,,J+1,✔,✔,✔,✔,✔,✔
+AIN EL ORMA,Hub Meknes,VR,,J+1,✔,✔,✔,✔,✔,✔
+SFASSIF,Hub Meknes,VR,,J+1,✔,✔,✔,✔,✔,✔
+KHEMISSAT,Hub Meknes,VR,,J+1,✔,✔,✔,✔,✔,✔
+TIFLET,Hub Meknes,VR,,J+1,✔,✔,✔,✔,✔,✔
+SIDI ALLAL BAHRAOUI,Hub Meknes,VR,,J+3,✔,,,✔,,
+KAMONI,Hub Meknes,VR,,J+3,✔,,,✔,,
+TIMAHDITE,Hub Meknes,VR,,J+3,✔,,,✔,,
+ITZER,Hub Meknes,VR,,J+3,✔,,,✔,,
+OUALEGH,Hub Meknes,VR,,J+3,✔,,,✔,,
+BOULAAJOUL,Hub Meknes,VR,,J+3,✔,,,✔,,
+ZAYDA,Hub Meknes,VR,,J+3,✔,,,✔,,
+TADDAMOUT,Hub Meknes,VR,,J+3,✔,,,✔,,
+MIDELT,Hub Meknes,VR,,J+3,✔,,,✔,,
